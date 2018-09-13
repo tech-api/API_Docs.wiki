@@ -1,0 +1,1117 @@
+
+
+> 重要：完整的请求格式请参考[API请求、返回格式说明](https://github.com/Biboxcom/API_Docs/wiki/Request_Response)，以下描述API接口时只列出部分。
+
+
+## 市场行情(不需要apikey)
+### 网络测试
+* GET https://api.bibox.com/v1/public?cmd=ping
+* POST https://api.bibox.com/v1/public
+
+请求参数
+
+| 参数名称        | 是否必须 | 类型   | 描述 | 默认值  | 取值范围 |
+| ----------- | ---- | ---- | ------------ | ---- | ---- |
+
+POST请求方法：ping
+
+返回结果说明
+```
+{
+    "result": {}, //测试成功
+    "cmd":"ping"
+}
+```
+
+示例
+```
+// Request
+{
+    "cmd": "ping"
+    "body": {}
+}
+
+// Response
+{
+    "result": {},
+    "cmd":"ping"
+}
+```
+
+### 查询交易对
+* GET https://api.bibox.com/v1/mdata?cmd=pairList
+* POST https://api.bibox.com/v1/mdata
+
+请求参数
+
+| 参数名称        | 是否必须 | 类型   | 描述 | 默认值  | 取值范围 |
+| ----------- | ---- | ---- | ------------ | ---- | ---- |
+
+POST请求方法：api/pairList
+
+返回结果说明
+```
+{
+    "result":[
+        {
+            "id":1,// 交易对id
+            "pair":"BIX_BTC" //交易对symbol
+        },
+        {
+            "id":2,
+            "pair":"ETH_BTC"
+        }
+    ],
+    "cmd":"api/pairList"
+}
+```
+示例
+```
+// Request
+{
+    "cmd": "api/pairList"
+    "body": {}
+}
+
+// Response
+{
+    "result":[
+        {"id":1,"pair":"BIX_BTC"},
+        {"id":2,"pair":"ETH_BTC"}
+    ],
+    "cmd":"api/pairList"
+}
+```
+
+### 查询k线
+* GET https://api.bibox.com/v1/mdata?cmd=kline&pair=BIX_BTC&period=1min&size=10
+* POST https://api.bibox.com/v1/mdata
+
+请求参数
+
+| 参数名称        | 是否必须 | 类型   | 描述 | 默认值  | 取值范围 |
+| ----------- | ---- | ---- | ------------ | ---- | ---- |
+| pair     | true  | string | 交易对    |       | BIX_BTC, ETH_BTC, ... |
+| period     | true  | string | k线周期    |       | '1min', '3min', '5min', '15min', '30min', '1hour', '2hour', '4hour', '6hour', '12hour', 'day', 'week' |
+| size     | false  | integer | 数量   |   1000    | 1-1000 |
+
+POST请求方法：api/kline
+
+返回结果说明
+```
+{
+    "result":[
+        {
+            "time":1512660420000, // 时间戳
+            "open":"0.00586568",  // 开盘价
+            "high":"0.00586568",  // 最高价
+            "low":"0.00586568",   // 最低价
+            "close":"0.00586568", // 收盘价
+            "vol":"0"             // 成交量
+        },
+        {
+            "time":1512660480000,
+            "open":"0.00586568",
+            "high":"0.00586568",
+            "low":"0.00586568",
+            "close":"0.00586568",
+            "vol":"10"
+        }
+    ],
+    "cmd":"api/kline"
+}
+```
+示例
+```
+// Request
+{
+    "cmd": "api/kline"
+    "body": {
+        "pair": "BIX_BTC",
+        "period": "1min",
+        "size": 10
+    }
+}
+
+// Response
+{
+    "result":[
+        {
+            "time":1512660420000,
+            "open":"0.00586568",
+            "high":"0.00586568",
+            "low":"0.00586568",
+            "close":"0.00586568",
+            "vol":"0"
+        },
+        {
+            "time":1512660480000,
+            "open":"0.00586568",
+            "high":"0.00586568",
+            "low":"0.00586568",
+            "close":"0.00586568",
+            "vol":"10"
+        }
+    ],
+    "cmd":"api/kline"
+}
+```
+
+### 查询全币种市场行情
+* GET https://api.bibox.com/v1/mdata?cmd=marketAll
+* POST https://api.bibox.com/v1/mdata
+
+请求参数
+
+| 参数名称        | 是否必须 | 类型   | 描述 | 默认值  | 取值范围 |
+| ----------- | ---- | ---- | ------------ | ---- | ---- |
+
+POST请求方法：api/marketAll
+
+返回结果说明
+```
+{
+    "result":{
+        "id":4,
+        "coin_symbol":"BIX",            //交易币种
+        "currency_symbol":"BTC",        //定价币种
+        "last":"0.00002704",            //24h最新价
+        "high":"0.00003480",            //24h最高价
+        "low":"0.00001951",             //24h最低价
+        "change":"+0.00000715",         //24h涨跌
+        "percent":"+35.95%",            //24h涨跌幅
+        "vol24H":"641954",              //24h成交量
+        "amount":"16.55",               //24h成交额
+        "last_cny":"1.84",              //最新价折算cny
+        "high_cny":"2.37",
+        "low_cny":"1.33",
+        "last_usd":"0.27",              //最新价折算usd
+        "high_usd":"0.35",
+        "low_usd":"0.19"
+    },
+    "cmd":"api/marketAll"
+}
+```
+示例
+```
+// Request
+{
+    "cmd": "api/marketAll"
+    "body": {}
+}
+
+// Response
+{
+    "result":[
+        {
+            "id":4,
+            "coin_symbol":"BIX",
+            "currency_symbol":"BTC",
+            "last":"0.00002704",
+            "high":"0.00003480",
+            "low":"0.00001951",
+            "change":"+0.00000715",
+            "percent":"+35.95%",
+            "vol24H":"641954",
+            "amount":"16.55",
+            "last_cny":"1.84",
+            "high_cny":"2.37",
+            "low_cny":"1.33",
+            "last_usd":"0.27",
+            "high_usd":"0.35",
+            "low_usd":"0.19"
+        },
+        {
+            "id":5,
+            "coin_symbol":"ETH",
+            "currency_symbol":"BTC",
+            "last":"0.04341296",
+            "high":"0.04884176",
+            "low":"0.04321405",
+            "change":"-0.00047878",
+            "percent":"-1.09%",
+            "vol24H":"86",
+            "amount":"3.77",
+            "last_cny":"2950.87",
+            "high_cny":"3319.88",
+            "low_cny":"2937.35",
+            "last_usd":"432.60",
+            "high_usd":"486.70",
+            "low_usd":"430.62"
+        }
+    ],
+    "cmd":"api/marketAll"
+}
+```
+
+### 查询单币种市场行情
+* GET https://api.bibox.com/v1/mdata?cmd=market&pair=BIX_BTC
+* POST https://api.bibox.com/v1/mdata
+
+请求参数
+
+| 参数名称        | 是否必须 | 类型   | 描述 | 默认值  | 取值范围 |
+| ----------- | ---- | ---- | ------------ | ---- | ---- |
+| pair     | true  | string | 交易对    |       | BIX_BTC, ETH_BTC, ... |
+
+
+POST请求方法：api/market
+
+返回结果说明
+```
+{
+    "result":{
+        "id":4,
+        "coin_symbol":"BIX",            //交易币种
+        "currency_symbol":"BTC",        //定价币种
+        "last":"0.00002704",            //24h最新价
+        "high":"0.00003480",            //24h最高价
+        "low":"0.00001951",             //24h最低价
+        "change":"+0.00000715",         //24h涨跌
+        "percent":"+35.95%",            //24h涨跌幅
+        "vol24H":"641954",              //24h成交量
+        "amount":"16.55",               //24h成交额
+        "last_cny":"1.84",              //最新价折算cny
+        "high_cny":"2.37",
+        "low_cny":"1.33",
+        "last_usd":"0.27",              //最新价折算usd
+        "high_usd":"0.35",
+        "low_usd":"0.19"
+    },
+    "cmd":"api/market"
+}
+```
+示例
+```
+// Request
+{
+    "cmd": "api/market"
+    "body": {
+        "pair": "BIX_BTC"
+    }
+}
+
+// Response
+{
+    "result":[
+        {
+            "id":4,
+            "coin_symbol":"BIX",
+            "currency_symbol":"BTC",
+            "last":"0.00002704",
+            "high":"0.00003480",
+            "low":"0.00001951",
+            "change":"+0.00000715",
+            "percent":"+35.95%",
+            "vol24H":"641954",
+            "amount":"16.55",
+            "last_cny":"1.84",
+            "high_cny":"2.37",
+            "low_cny":"1.33",
+            "last_usd":"0.27",
+            "high_usd":"0.35",
+            "low_usd":"0.19"
+        }
+    ],
+    "cmd":"api/market"
+}
+```
+
+### 查询市场深度
+* GET https://api.bibox.com/v1/mdata?cmd=depth&pair=BIX_BTC&size=10
+* POST https://api.bibox.com/v1/mdata
+
+
+请求参数
+
+| 参数名称        | 是否必须 | 类型   | 描述 | 默认值  | 取值范围 |
+| ----------- | ---- | ---- | ------------ | ---- | ---- |
+| pair     | true  | string | 交易对    |       | BIX_BTC, ETH_BTC, ... |
+| size     | false  | integer | 数量   |   200    | 1-200 |
+
+
+POST请求方法：api/depth
+
+返回结果说明
+```
+{
+    "result":{
+        "pair":"BIX_BTC",
+        "update_time":1510983122681,
+        "asks":[                            //卖方深度
+            {
+                "price":"0.008654",         //挂单价格
+                "volume":"200.9123"         //挂单数量
+            }
+        ],
+        "bids":[                            //买方深度
+            {
+                "price":"0.008596",         //挂单价格
+                "volume":"18.54306495"      //挂单数量
+            },
+            {
+                "price":"0.00859289",
+                "volume":"40.13567123"
+            }
+        ]
+    },
+    "cmd":"api/depth"
+}
+```
+示例
+```
+// Request
+{
+    "cmd": "api/depth"
+    "body": {
+        "pair": "BIX_BTC"
+    }
+}
+
+// Response
+{
+    "result":{
+        "pair":"BIX_BTC",
+        "update_time":1510983122681,
+        "asks":[                            //卖方深度
+            {
+                "price":"0.008654",         //挂单价格
+                "volume":"200.9123"         //挂单数量
+            }
+        ],
+        "bids":[                            //买方深度
+            {
+                "price":"0.008596",         //挂单价格
+                "volume":"18.54306495"      //挂单数量
+            },
+            {
+                "price":"0.00859289",
+                "volume":"40.13567123"
+            }
+        ]
+    },
+    "cmd":"api/depth"
+}
+```
+
+
+### 查询成交记录
+* GET https://api.bibox.com/v1/mdata?cmd=deals&pair=BIX_BTC&size=10
+* POST https://api.bibox.com/v1/mdata
+
+请求参数
+
+| 参数名称        | 是否必须 | 类型   | 描述 | 默认值  | 取值范围 |
+| ----------- | ---- | ---- | ------------ | ---- | ---- |
+| pair     | true  | string | 交易对    |       | BIX_BTC, ETH_BTC, ... |
+| size     | false  | integer | 数量   |   200    | 1-200 |
+
+
+POST请求方法：api/deals
+
+返回结果说明
+```
+{
+    "result":[
+        {
+            "pair":"LTC_BTC",
+            "price":"0.008601",                 //成交价格
+            "amount":"24.12584739",             //成交数量
+            "time":"1512721748000",             //成交时间
+            "side":2                            //交易方向，1-买，2-卖
+        },
+        {
+            "pair":"LTC_BTC",
+            "price":"0.008611",                 //成交价格
+            "amount":"24.23584739",             //成交数量
+            "time":"1512721748000",             //成交时间
+            "side":2                            //交易方向，1-买，2-卖
+        }
+    ],
+    "cmd":"api/deals"
+}
+```
+示例
+```
+// Request
+{
+    "cmd": "api/deals"
+    "body": {
+        "pair": "LTC_BTC"
+    }
+}
+
+// Response
+{
+    "result":[
+        {
+            "pair":"LTC_BTC",
+            "price":"0.008601",                 //成交价格
+            "amount":"24.12584739",             //成交数量
+            "time":"1512721748000",             //成交时间
+            "side":2                            //交易方向，1-买，2-卖
+        },
+        {
+            "pair":"LTC_BTC",
+            "price":"0.008611",                 //成交价格
+            "amount":"24.23584739",             //成交数量
+            "time":"1512721748000",             //成交时间
+            "side":2                            //交易方向，1-买，2-卖
+        }
+    ],
+    "cmd":"api/deals"
+}
+```
+
+### 查询市场ticker
+* GET https://api.bibox.com/v1/mdata?cmd=ticker&pair=BIX_BTC
+* POST https://api.bibox.com/v1/mdata
+
+请求参数
+
+| 参数名称        | 是否必须 | 类型   | 描述 | 默认值  | 取值范围 |
+| ----------- | ---- | ---- | ------------ | ---- | ---- |
+| pair     | true  | string | 交易对    |       | BIX_BTC, ETH_BTC, ... |
+
+POST请求方法：api/ticker
+
+返回结果说明
+```
+{
+    "result":{
+        "pair":"BIX_BTC",           //交易对
+        "buy":"0.00582132",         //最新买一价
+        "buy_amount":"1",           //买一量
+        "high":"0.00778847",        //24h最高价
+        "last":"0.00582156",        //最新成交价
+        "low":"0.00540611",         //24h最低价
+        "sell":"0.00582152",        //最新卖一价
+        "sell_amount":"1",           //卖一量
+        "timestamp":1510983122665,  //时间戳
+        "vol":"70.50811953"         //24h成交量
+        "percent":"+10.02%"         //24h涨跌幅
+        "last_cny":"621.53",        //最新成交价，cny计价
+        "last_usd":"93.93"          //最新成交价，usd计价
+    },
+    "cmd":"api/ticker"
+}
+```
+示例
+```
+// Request
+{
+    "cmd": "api/ticker"
+    "body": {
+        "pair": "BIX_BTC"
+    }
+}
+
+// Response
+{
+    "result":{
+        "pair":"BIX_BTC",           //交易对
+        "buy":"0.00582132",         //最新买一价
+        "buy_amount":"1",           //买一量
+        "high":"0.00778847",        //24h最高价
+        "last":"0.00582156",        //最新成交价
+        "low":"0.00540611",         //24h最低价
+        "sell":"0.00582152",        //最新卖一价
+        "sell_amount":"1",           //卖一量
+        "timestamp":1510983122665,  //时间戳
+        "vol":"70.50811953"         //24h成交量
+        "percent":"+10.02%"         //24h涨跌幅
+        "last_cny":"621.53",        //最新成交价，cny计价
+        "last_usd":"93.93"          //最新成交价，usd计价
+    },
+    "cmd":"api/ticker"
+}
+```
+
+## 用户资产信息(需要apikey)
+### 普通账户资产
+POST https://api.bibox.com/v1/transfer
+
+请求参数
+
+| 参数名称        | 是否必须 | 类型   | 描述 | 默认值  | 取值范围 |
+| ----------- | ---- | ---- | ------------ | ---- | ---- |
+| select     | false  | integer |  是否查询资产明细   |       | 不传-各币种总资产合计，1-请求所有币种资产明细 |
+
+POST请求方法：transfer/assets
+
+返回结果说明
+```
+{
+    "result":{
+        "total_btc":"107.71371658",             //各币种资产总和，btc计价
+        "total_cny":"5587362.53",               //各币种资产总和，cny计价
+        "total_usd":"4000.30",                  //各币种资产总和，usd计价
+        "assets_list":[                         //币种资产明细，没有返回 []
+            {
+                "coin_symbol":"BTC",
+                "balance":"102.31666784",       //可用
+                "freeze":"0.01800000",          //冻结
+                "BTCValue":"1100.35043000",     //btc估值
+                "CNYValue":"59448654.69",       //cny估值
+                "USDValue":"8945419.86",        //usd估值
+            },
+            {
+                "coin_symbol":"ETH",
+                "balance":"100.00000000",
+                "freeze":"0.00000000",
+                "BTCValue":"1100.35043000",     //btc估值
+                "CNYValue":"59448654.69",       //cny估值
+                "USDValue":"8945419.86",        //usd估值
+            },
+            {
+                "coin_symbol":"LTC",
+                "balance":"125.34853787",
+                "freeze":"0.00000000",
+                "BTCValue":"1100.35043000",     //btc估值
+                "CNYValue":"59448654.69",       //cny估值
+                "USDValue":"8945419.86",        //usd估值
+            },
+            {
+                "coin_symbol":"BIX",
+                "balance":"712.79411732",
+                "freeze":"0.00000000",
+                "BTCValue":"1100.35043000",     //btc估值
+                "CNYValue":"59448654.69",       //cny估值
+                "USDValue":"8945419.86",        //usd估值
+            }
+        ]
+    },
+    "cmd":"transfer/assets"
+}
+```
+示例
+```
+// Request
+{
+    "cmd": "transfer/assets"
+    "body": {
+        "select": 1
+    }
+}
+
+// Response
+{
+    "result":{
+        "total_btc":"107.71371658",             //各币种资产总和，btc计价
+        "total_cny":"5587362.53",               //各币种资产总和，cny计价
+        "total_usd":"4000.30",                  //各币种资产总和，usd计价
+        "assets_list":[                         //币种资产明细，没有返回 []
+            {
+                "coin_symbol":"BTC",
+                "balance":"102.31666784",       //可用
+                "freeze":"0.01800000",          //冻结
+                "BTCValue":"1100.35043000",     //btc估值
+                "CNYValue":"59448654.69",       //cny估值
+                "USDValue":"8945419.86",        //usd估值
+            },
+            {
+                "coin_symbol":"ETH",
+                "balance":"100.00000000",
+                "freeze":"0.00000000",
+                "BTCValue":"1100.35043000",     //btc估值
+                "CNYValue":"59448654.69",       //cny估值
+                "USDValue":"8945419.86",        //usd估值
+            },
+            {
+                "coin_symbol":"LTC",
+                "balance":"125.34853787",
+                "freeze":"0.00000000",
+                "BTCValue":"1100.35043000",     //btc估值
+                "CNYValue":"59448654.69",       //cny估值
+                "USDValue":"8945419.86",        //usd估值
+            },
+            {
+                "coin_symbol":"BIX",
+                "balance":"712.79411732",
+                "freeze":"0.00000000",
+                "BTCValue":"1100.35043000",     //btc估值
+                "CNYValue":"59448654.69",       //cny估值
+                "USDValue":"8945419.86",        //usd估值
+            }
+        ]
+    },
+    "cmd":"transfer/assets"
+}
+```
+
+### 提现信息
+POST https://api.bibox.com/v1/transfer
+
+
+请求参数
+
+| 参数名称        | 是否必须 | 类型   | 描述 | 默认值  | 取值范围 |
+| ----------- | ---- | ---- | ------------ | ---- | ---- |
+| id     | true  | integer |  提现id   |       |   |
+
+POST请求方法：transfer/withdrawInfo
+
+返回结果说明
+```
+{
+    "result":{
+      	"id":228,
+        "createdAt": 1512756997000,
+        "coin_symbol":"LTC",                        // 币种
+        "to_address":"xxxxxxxxxxxxxxxxxxxxxxxxxx",  // 提现地址
+        "status":3,                                 // 状态,  -2：审核不通过；-1: 用户撤销；0:待审核; 1:审核通过（待发币）;  2: 发币中； 3：发币完成'
+        "amount":"1.00000000",                      // 数量
+        "fee":0.1                                   // 手续费
+    },
+    "cmd":"transfer/withdrawInfo"
+}
+```
+示例
+```
+// Request
+{
+    "cmd": "transfer/withdrawInfo"
+    "body": {
+        "id": 228
+    }
+}
+
+// Response
+{
+    "result":{
+      	"id":228,
+        "createdAt": 1512756997000,
+        "coin_symbol":"LTC",                        // 币种
+        "to_address":"xxxxxxxxxxxxxxxxxxxxxxxxxx",  // 提现地址
+        "status":3,                                 // 状态,  -2：审核不通过；-1: 用户撤销；0:待审核; 1:审核通过（待发币）;  2: 发币中； 3：发币完成'
+        "amount":"1.00000000",                      // 数量
+        "fee":0.1                                   // 手续费
+    },
+    "cmd":"transfer/withdrawInfo"
+}
+```
+
+
+## 交易(需要apikey)
+### 下单
+POST https://api.bibox.com/v1/orderpending
+
+
+请求参数
+
+| 参数名称        | 是否必须 | 类型   | 描述 | 默认值  | 取值范围 |
+| ----------- | ---- | ---- | ------------ | ---- | ---- |
+| pair     | true  | string |  交易对   |       |   BIX_BTC, ETH_BTC, ...       |
+| account_type     | true  | integer |  账户类型   |       |  0-普通账户        |
+| order_type     | true  | integer |  交易类型   |       |  2-限价单        |
+| order_side     | true  | integer |  交易方向   |       |  1-买，2-卖        |
+| price     | true  | double |  委托价格   |       | 最小值 0.00000001         |
+| amount     | true  | double |  委托数量   |       | 最小值 0.0001         |
+
+
+POST请求方法：orderpending/trade
+
+返回结果说明
+```
+{
+    "result": 34,     //返回委托单id
+    "index": 12345,   //用户自定义随机数
+    "cmd":"orderpending/trade"
+}
+```
+示例
+```
+// Request
+{
+    "cmd": "orderpending/trade",
+    "index": 12345,                  //随机数，批量时唯一标识某个cmd
+    "body": {
+        "pair": "BIX_BTC",           //交易对, BIX_BTC, BIX_ETH, ...
+        "account_type": 0,           //账户类型，0-普通账户
+        "order_type": 2,             //交易类型，2-限价单
+        "order_side": 1,             //交易方向，1-买，2-卖
+        "price": 0.00032,            //委托价格
+        "amount": 1000               //委托数量
+    }
+}
+
+// Response
+{
+    "result": 34,     //返回委托单id
+    "index": 12345,   //用户自定义随机数
+    "cmd":"orderpending/trade"
+}
+```
+
+
+### 撤单
+POST https://api.bibox.com/v1/orderpending
+
+请求参数
+
+| 参数名称        | 是否必须 | 类型   | 描述 | 默认值  | 取值范围 |
+| ----------- | ---- | ---- | ------------ | ---- | ---- |
+| orders_id     | true  | integer |  委托单id   |       |   |
+
+POST请求方法：orderpending/cancelTrade
+
+返回结果说明
+```
+{
+    "result":"撤销中",
+    "index": 12345,   //用户自定义随机数
+    "cmd":"orderpending/cancelTrade"
+}
+```
+示例
+```
+// Request
+{
+    "cmd": "orderpending/cancelTrade",
+    "index": 12345,                  //随机数，批量时唯一标识某个cmd
+    "body": {
+        "orders_id": 12345               //委托单id
+    }
+}
+
+// Response
+{
+    "result":"撤销中",
+    "index": 12345,   //用户自定义随机数
+    "cmd":"orderpending/cancelTrade"
+}
+```
+
+
+### 当前委托
+POST https://api.bibox.com/v1/orderpending
+
+请求参数
+
+| 参数名称        | 是否必须 | 类型   | 描述 | 默认值  | 取值范围 |
+| ----------- | ---- | ---- | ------------ | ---- | ---- |
+| pair     | false  | string |  交易对   |       |   BIX_BTC, ETH_BTC, ...       |
+| account_type     | false  | integer |  账户类型   |       |  0-普通账户        |
+| order_side     | false  | integer |  交易方向   |       |  1-买，2-卖        |
+| coin_symbol     | false  | string |  交易币种   |       |  BIX, EOS, ...        |
+| currency_symbol     | false  | string |  定价币种   |       |  BTC, USDT, ...        |
+| page     | true  | integer |  第几页   |       |  从1开始    |
+| size     | true  | integer |  每页数量   |       |  从1开始    |
+
+
+POST请求方法：orderpending/orderPendingList
+
+返回结果说明
+```
+{
+    "result":{
+        "count":1,
+        "page":1,
+        "items":[
+            {
+                "id":159,
+                "createdAt": 1512756997000,
+                "account_type":0,                       //账户类型 0-普通账户
+                "coin_symbol":"LTC",                    //交易币种
+                "currency_symbol":"BTC",                //定价币种
+                "order_side":2,                         //交易方向，1-买，2-卖
+                "order_type":2,                         //订单类型，2-限价单
+                "price":"0.00900000",                   //委托价格，市价单是0
+                "amount":"1.00000000",                  //委托数量，市价买单是0
+                "money":"0.00900000",                   //委托金额，市价卖单是0
+                "deal_amount":"0.00000000",             //已成交数量
+                "deal_percent":"0.00%",                 //成交百分比
+                "unexecuted":"0.00000000",              //未成交数量
+                "status":1                              //状态，1-待成交，2-部分成交，3-完全成交，4-部分撤销，5-完全撤销，6-待撤销
+            }
+        ]
+    },
+    "cmd":"orderpending/orderPendingList"
+}
+```
+示例
+```
+// Request
+{
+    "cmd": "orderpending/orderPendingList",
+    "body": {
+        "account_type": 0,
+        "order_side": 2,
+        "page": 1,
+        "size": 10,
+        "coin_symbol": "LTC",
+        "currency_symbol": "BTC"
+    }
+}
+
+// Response
+{
+    "result":{
+        "count":1,
+        "page":1,
+        "items":[
+            {
+                "id":159,
+                "createdAt": 1512756997000,
+                "account_type":0,                       //账户类型 0-普通账户
+                "coin_symbol":"LTC",                    //交易币种
+                "currency_symbol":"BTC",                //定价币种
+                "order_side":2,                         //交易方向，1-买，2-卖
+                "order_type":2,                         //订单类型，2-限价单
+                "price":"0.00900000",                   //委托价格，市价单是0
+                "amount":"1.00000000",                  //委托数量，市价买单是0
+                "money":"0.00900000",                   //委托金额，市价卖单是0
+                "deal_amount":"0.00000000",             //已成交数量
+                "deal_percent":"0.00%",                 //成交百分比
+                "unexecuted":"0.00000000",              //未成交数量
+                "status":1                              //状态，1-待成交，2-部分成交，3-完全成交，4-部分撤销，5-完全撤销，6-待撤销
+            }
+        ]
+    },
+    "cmd":"orderpending/orderPendingList"
+}
+```
+
+### 历史委托
+POST https://api.bibox.com/v1/orderpending
+
+请求参数
+
+| 参数名称        | 是否必须 | 类型   | 描述 | 默认值  | 取值范围 |
+| ----------- | ---- | ---- | ------------ | ---- | ---- |
+| pair     | false  | string |  交易对   |       |   BIX_BTC, ETH_BTC, ...       |
+| account_type     | false  | integer |  账户类型   |       |  0-普通账户        |
+| order_side     | false  | integer |  交易方向   |       |  1-买，2-卖        |
+| coin_symbol     | false  | string |  交易币种   |       |  BIX, EOS, ...        |
+| currency_symbol     | false  | string |  定价币种   |       |  BTC, USDT, ...        |
+| hide_cancel     | false  | integer |  隐藏已撤销订单   |       |  0-不隐藏，1-隐藏    |
+| page     | true  | integer |  第几页   |       |  从1开始    |
+| size     | true  | integer |  每页数量   |       |  从1开始    |
+
+
+POST请求方法：orderpending/pendingHistoryList
+
+返回结果说明
+```
+{
+    "result":{
+        "count":1,
+        "page":1,
+        "items":[
+            {
+                "id":159,
+                "createdAt": 1512756997000,
+                "account_type":0,                       //账户类型 0-普通账户
+                "coin_symbol":"LTC",                    //交易币种
+                "currency_symbol":"BTC",                //定价币种
+                "order_side":2,                         //交易方向，1-买，2-卖
+                "order_type":2,                         //订单类型，2-限价单
+                "price":"0.00900000",                   //委托价格，市价单是0
+                "amount":"1.00000000",                  //委托数量，市价买单是0
+                "money":"0.00900000",                   //委托金额，市价卖单是0
+                "deal_price":"0.00900000",              //成交均价
+                "deal_amount":"1.00000000",             //已成交数量
+                "deal_money":"0.00900000",              //已成交金额
+                "deal_percent":"100%",                  //成交百分比
+                "status":3                              //状态，1-待成交，2-部分成交，3-完全成交，4-部分撤销，5-完全撤销，6-待撤销
+            }
+        ]
+    },
+    "cmd":"orderpending/pendingHistoryList"
+}
+```
+示例
+```
+// Request
+{
+    "cmd": "orderpending/pendingHistoryList",
+    "body": {
+        "account_type": 0,
+        "order_side": 2,
+        "page": 1,
+        "size": 10,
+        "coin_symbol": "LTC",
+        "currency_symbol": "BTC"
+    }
+}
+
+// Response
+{
+    "result":{
+        "count":1,
+        "page":1,
+        "items":[
+            {
+                "id":159,
+                "createdAt": 1512756997000,
+                "account_type":0,                       //账户类型 0-普通账户
+                "coin_symbol":"LTC",                    //交易币种
+                "currency_symbol":"BTC",                //定价币种
+                "order_side":2,                         //交易方向，1-买，2-卖
+                "order_type":2,                         //订单类型，2-限价单
+                "price":"0.00900000",                   //委托价格，市价单是0
+                "amount":"1.00000000",                  //委托数量，市价买单是0
+                "money":"0.00900000",                   //委托金额，市价卖单是0
+                "deal_price":"0.00900000",              //成交均价
+                "deal_amount":"1.00000000",             //已成交数量
+                "deal_money":"0.00900000",              //已成交金额
+                "deal_percent":"100%",                  //成交百分比
+                "status":3                              //状态，1-待成交，2-部分成交，3-完全成交，4-部分撤销，5-完全撤销，6-待撤销
+            }
+        ]
+    },
+    "cmd":"orderpending/pendingHistoryList"
+}
+```
+
+
+### 委托单详情
+POST https://api.bibox.com/v1/orderpending
+
+请求参数
+
+| 参数名称        | 是否必须 | 类型   | 描述 | 默认值  | 取值范围 |
+| ----------- | ---- | ---- | ------------ | ---- | ---- |
+| id     | true  | integer |  委托单id   |       |      |
+
+
+POST请求方法：orderpending/order
+
+返回结果说明
+```
+{
+    "result":{
+        "id":159,
+         "createdAt": 1512756997000,
+         "account_type":0,                       //账户类型 0-普通账户
+         "pair":"LTC_BTC",                       //交易对
+         "coin_symbol":"LTC",                    //交易币种
+         "currency_symbol":"BTC",                //定价币种
+         "order_side":2,                         //交易方向，1-买，2-卖
+         "order_type":2,                         //订单类型，2-限价单
+         "price":"0.00900000",                   //委托价格，市价单是0
+         "amount":"1.00000000",                  //委托数量，市价买单是0
+         "money":"0.00900000",                   //委托金额，市价卖单是0
+         "deal_amount":"0.00000000",             //已成交数量
+         "deal_percent":"0.00%",                 //成交百分比
+         "unexecuted":"0.00000000",              //未成交数量
+         "status":1                              //状态，1-待成交，2-部分成交，3-完全成交，4-部分撤销，5-完全撤销，6-待撤销
+    },
+    "cmd":"orderpending/order"
+}
+```
+示例
+```
+// Request
+{
+    "cmd": "orderpending/order",
+    "body": {
+        "id": 159
+    }
+}
+
+// Response
+{
+    "result":{
+        "id":159,
+         "createdAt": 1512756997000,
+         "account_type":0,                       //账户类型 0-普通账户
+         "pair":"LTC_BTC",                       //交易对
+         "coin_symbol":"LTC",                    //交易币种
+         "currency_symbol":"BTC",                //定价币种
+         "order_side":2,                         //交易方向，1-买，2-卖
+         "order_type":2,                         //订单类型，2-限价单
+         "price":"0.00900000",                   //委托价格，市价单是0
+         "amount":"1.00000000",                  //委托数量，市价买单是0
+         "money":"0.00900000",                   //委托金额，市价卖单是0
+         "deal_amount":"0.00000000",             //已成交数量
+         "deal_percent":"0.00%",                 //成交百分比
+         "unexecuted":"0.00000000",              //未成交数量
+         "status":1                              //状态，1-待成交，2-部分成交，3-完全成交，4-部分撤销，5-完全撤销，6-待撤销
+    },
+    "cmd":"orderpending/order"
+}
+```
+
+### 成交明细
+POST https://api.bibox.com/v1/orderpending
+
+请求参数
+
+| 参数名称        | 是否必须 | 类型   | 描述 | 默认值  | 取值范围 |
+| ----------- | ---- | ---- | ------------ | ---- | ---- |
+| pair     | false  | string |  交易对   |       |   BIX_BTC, ETH_BTC, ...       |
+| account_type     | false  | integer |  账户类型   |       |  0-普通账户        |
+| order_side     | false  | integer |  交易方向   |       |  1-买，2-卖        |
+| coin_symbol     | false  | string |  交易币种   |       |  BIX, EOS, ...        |
+| currency_symbol     | false  | string |  定价币种   |       |  BTC, USDT, ...        |
+| page     | true  | integer |  第几页   |       |  从1开始    |
+| size     | true  | integer |  每页数量   |       |  从1开始    |
+
+
+POST请求方法：orderpending/orderHistoryList
+
+返回结果说明
+```
+{
+    "result":{
+        "count":1,
+        "page":1,               //当前第几页
+        "items":[               //记录明细
+            {
+                "id":228,
+                "createdAt": 1512756997000,
+                "account_type":0,                           //账户类型 0-普通账户
+                "coin_symbol":"LTC",                        //交易币种
+                "currency_symbol":"BTC",                    //定价币种
+                "order_side":2,                             //交易方向，1-买，2-卖
+                "order_type":2,                             //订单类型，2-限价单
+                "price":"0.00886500",                       //成交价格
+                "amount":"1.00000000",                      //成交量
+                "money":"0.00886500",                       //成交额，单位是定价币种
+                "fee":0                                     //手续费
+            }
+        ]
+    },
+    "cmd":"orderpending/orderHistoryList"
+}
+```
+示例
+```
+// Request
+{
+    "cmd": "orderpending/orderHistoryList",
+    "body": {
+        "account_type": 0,
+        "order_side": 2,
+        "page": 1,
+        "size": 10,
+        "coin_symbol": "LTC",
+        "currency_symbol": "BTC"
+    }
+}
+
+// Response
+{
+    "result":{
+        "count":1,
+        "page":1,               //当前第几页
+        "items":[               //记录明细
+            {
+                "id":228,
+                "createdAt": 1512756997000,
+                "account_type":0,                           //账户类型 0-普通账户
+                "coin_symbol":"LTC",                        //交易币种
+                "currency_symbol":"BTC",                    //定价币种
+                "order_side":2,                             //交易方向，1-买，2-卖
+                "order_type":2,                             //订单类型，2-限价单
+                "price":"0.00886500",                       //成交价格
+                "amount":"1.00000000",                      //成交量
+                "money":"0.00886500",                       //成交额，单位是定价币种
+                "fee":0                                     //手续费
+            }
+        ]
+    },
+    "cmd":"orderpending/orderHistoryList"
+}
+```
