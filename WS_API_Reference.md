@@ -1,11 +1,11 @@
 ## WebSocket API Reference
 
-## 订阅 KLine 数据 bibox_sub_spot_$pair_kline_$period
+## 订阅 Kline 数据 bibox_sub_spot_$pair_kline_$period
 
 成功建立和 WebSocket API 的连接之后，向 Server 发送如下格式的数据来订阅数据
 ```
 {
-   "event": "addChannel",
+  "event": "addChannel",
   "channel": "bibox_sub_spot_$pair_kline_$period"
 }
 ```
@@ -13,14 +13,14 @@
 | 参数名称         | 是否必须  | 类型     | 描述                | 默认值   | 取值范围                                     |
 | ------------ | ----- | ------ | ----------------- | ----- | ---------------------------------------- |
 | pair       | true  | string | 交易对                |       | BIX_BTC, BIX_ETH, BTC_USDT, ETH_USDT......|
-| period       | true  | string | K线周期          |       | 1min, 5min, 15min, 30min, 1hour, 2hour, 4hour, 6hour, 12hour, day, 1mon, week |
+| period       | true  | string | K线周期          |       | 1min, 5min, 15min, 30min, 1hour, 2hour, 4hour, 6hour, 12hour, day, week |
 
 **正确订阅的例子**
 
 正确订阅
 ```
 {
-   "event": "addChannel",
+  "event": "addChannel",
   "channel": "bibox_sub_spot_BIX_BTC_kline_1min"
 }
 ```
@@ -123,19 +123,18 @@ data 说明
 成功建立和 WebSocket API 的连接之后，向 Server 发送如下格式的数据来订阅数据
 ```
 {
-   "event": "addChannel",
+  "event": "addChannel",
   "channel": "bibox_sub_spot_ALL_ALL_market"
 }
 ```
 
 | 参数名称         | 是否必须  | 类型     | 描述                | 默认值   | 取值范围                                     |
 | ------------ | ----- | ------ | ----------------- | ----- | ---------------------------------------- |
-|         |   |  |                 |       |  |
 
 正确订阅
 ```
 {
-   "event": "addChannel",
+  "event": "addChannel",
   "channel": "bibox_sub_spot_ALL_ALL_market"
 }
 ```
@@ -244,7 +243,7 @@ data 说明
 成功建立和 WebSocket API 的连接之后，向 Server 发送如下格式的数据来订阅数据
 ```
 {
-   "event": "addChannel",
+  "event": "addChannel",
   "channel": "bibox_sub_spot_$pair_depth"
 }
 ```
@@ -259,7 +258,7 @@ data 说明
 正确订阅
 ```
 {
-   "event": "addChannel",
+  "event": "addChannel",
   "channel": "bibox_sub_spot_BIX_BTC_depth"
 }
 ```
@@ -346,7 +345,7 @@ data说明
 
 ```
 {
-   "event": "addChannel",
+  "event": "addChannel",
   "channel": "bibox_sub_spot_$pair_deals"
 }
 ```
@@ -361,7 +360,7 @@ data说明
 正确订阅
 ```
 {
-   "event": "addChannel",
+  "event": "addChannel",
   "channel": "bibox_sub_spot_BIX_BTC_deals"
 }
 ```
@@ -432,7 +431,7 @@ data说明
 
 ```
 {
-   "event": "addChannel",
+  "event": "addChannel",
   "channel": "bibox_sub_spot_$pair_ticker"
 }
 ```
@@ -447,7 +446,7 @@ data说明
 正确订阅
 ```
 {
-   "event": "addChannel",
+  "event": "addChannel",
   "channel": "bibox_sub_spot_BIX_BTC_ticker"
 }
 ```

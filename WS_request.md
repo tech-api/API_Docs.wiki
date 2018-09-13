@@ -24,7 +24,9 @@ WebSocket Server 发送心跳：
  {"pong": 1536743613834}
 ```
 注：WebSocket库已经实现`ping-pong`机制，Server发起`ping` message后，如果连接正常，WebSocket会自动回复`pong` message。
+
 注：返回的数据里面的 `"pong"` 的值为收到的 `"ping"` 的值
+
 注：WebSocket Client 和 WebSocket Server 建立连接之后，WebSocket Server 每隔 `10s`（这个频率可能会变化）会向 WebSocket Client 发起一次心跳，WebSocket Client 忽略心跳2次后，WebSocket Server 将会主动断开连接。
 ```
 ┌────────┐                         ┌────────┐ 
@@ -76,7 +78,9 @@ WebSocket Server 会返回：
 {"pong": 1536743614839}
 ```
 注：返回的数据里面的 `"pong"` 的值为收到的 `"ping"` 的值
+
 注：如果Client发送 `ping` message n次（n由Client自定义）都没有收到 `pong` message，Client需要断开 Websocket，重新连接。
+
 注：如果Client连接频繁被Server断开，请检查Client是否回复`pong` message，确保Client能正常回应Server发起的`ping` message。
 
 
@@ -86,7 +90,7 @@ WebSocket Server 会返回：
 
 | channel 类型   | channel 语法                        | 描述                                       |
 | ------------- | --------------------------------- | ---------------------------------------- |
-| KLine         | bibox_sub_spot_$pair_kline_$period| K线数据，包含单位时间区间的开盘价、最高价、最低价、收盘价、成交量，$period 可选值：{ 1min, 5min, 15min, 30min, 1hour, 2hour, 4hour, 6hour, 12hour, day, 1mon, week } |
+| Kline         | bibox_sub_spot_$pair_kline_$period| K线数据，包含单位时间区间的开盘价、最高价、最低价、收盘价、成交量，$period 可选值：{ 1min, 5min, 15min, 30min, 1hour, 2hour, 4hour, 6hour, 12hour, day, 1mon, week } |
 | Market        | bibox_sub_spot_ALL_ALL_market     | 行情信息，包含所有交易对最新价、24h最高价、24最低价、24h成交量等信息|
 | Depth         | bibox_sub_spot_$pair_depth        | 盘口深度，返回最新200条买卖深度信息 |
 | Ticker        | bibox_sub_spot_$pair_ticker       | 市场ticker，返回指定交易对最新价、买一价、卖一价、买一委托量、卖一委托量等信息                               |
@@ -125,7 +129,7 @@ WebSocket Server 会返回：
 成功建立和 WebSocket API 的连接之后，向 Server 发送如下格式的数据来订阅数据
 ```
 {
-   "event": "addChannel",
+  "event": "addChannel",
   "channel": "channel to sub"
 }
 ```
@@ -139,7 +143,7 @@ WebSocket Server 会返回：
   "channel": "bibox_sub_spot_BIX_BTC_kline_1min"
 }
 ```
-* `"channel"` 的值为 **channel** ，请参考 `"4. channel格式"` 的 **channel 格式**
+* `"channel"` 的值为 **channel** ，请参考 `"5. channel格式"` 的 **channel 格式**
 
 订阅成功返回数据的例子
 ```
@@ -254,14 +258,5 @@ WebSocket Client 订阅数据之后，可以取消订阅，取消订阅之后 We
 {
   "event": "removeChannel",
   "channel": "bibox_sub_spot_BIX_BTC_kline_1min"
-}
-```
-
-取消订阅成功返回信息的例子
-```
-{
-  "channel": "bibox_sub_spot_BIX_BTC_kline_1min",
-  "data_type": -1,
-  "data": "unsubscribe success"
 }
 ```

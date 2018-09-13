@@ -1,6 +1,6 @@
 
 
-> 重要：完整的请求格式请参考[API请求、返回格式说明](https://github.com/Biboxcom/API_Docs/wiki/Request_Response)，以下描述API接口时只列出部分。
+> 重要：完整的请求格式请参考[API请求、返回格式说明](https://github.com/Biboxcom/API_Docs/wiki/REST_Request_Response)，以下描述API接口时只列出部分。
 
 
 ## 市场行情(不需要apikey)
@@ -796,7 +796,7 @@ POST https://api.bibox.com/v1/orderpending
 | coin_symbol     | false  | string |  交易币种   |       |  BIX, EOS, ...        |
 | currency_symbol     | false  | string |  定价币种   |       |  BTC, USDT, ...        |
 | page     | true  | integer |  第几页   |       |  从1开始    |
-| size     | true  | integer |  每页数量   |       |  从1开始    |
+| size     | true  | integer |  每页数量   |       |  1-50    |
 
 
 POST请求方法：orderpending/orderPendingList
@@ -886,7 +886,7 @@ POST https://api.bibox.com/v1/orderpending
 | currency_symbol     | false  | string |  定价币种   |       |  BTC, USDT, ...        |
 | hide_cancel     | false  | integer |  隐藏已撤销订单   |       |  0-不隐藏，1-隐藏    |
 | page     | true  | integer |  第几页   |       |  从1开始    |
-| size     | true  | integer |  每页数量   |       |  从1开始    |
+| size     | true  | integer |  每页数量   |       |  1-50    |
 
 
 POST请求方法：orderpending/pendingHistoryList
@@ -1046,7 +1046,7 @@ POST https://api.bibox.com/v1/orderpending
 | coin_symbol     | false  | string |  交易币种   |       |  BIX, EOS, ...        |
 | currency_symbol     | false  | string |  定价币种   |       |  BTC, USDT, ...        |
 | page     | true  | integer |  第几页   |       |  从1开始    |
-| size     | true  | integer |  每页数量   |       |  从1开始    |
+| size     | true  | integer |  每页数量   |       |  1-50    |
 
 
 POST请求方法：orderpending/orderHistoryList
