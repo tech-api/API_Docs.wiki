@@ -66,8 +66,8 @@ sign: 使用系统分配给您的 api secret 签名(序列化后的)cmds的结�
 
 ```
 {
-	"result": [
-		{
+    "result":[
+        {
             "cmd":"api/pairList",
             "result":[
                 {
@@ -80,7 +80,7 @@ sign: 使用系统分配给您的 api secret 签名(序列化后的)cmds的结�
                 }
             ]
         }
-	]
+    ]
 }
 ```
 
@@ -94,10 +94,10 @@ result(里): 特定cmd接口对应的返回结果
 * 请求失败返回
 ```
 {
-	"error": {
-		"code": "1000",
-		"msg": "something error"
-	}
+    "error":{
+        "code":"1000",
+        "msg":"something error"
+    }
 }
 ```
 
@@ -111,8 +111,8 @@ msg: 错误描述
 
 ```json
 {
-	"result": [
-		{ //成功
+    "result":[
+        { //成功
             "cmd":"api/pairList",
             "result":[
                 {
@@ -125,16 +125,14 @@ msg: 错误描述
                 }
             ]
         },
-       
-        {//失败
+        { //失败
             "cmd":"api/depth",
-            "error": {
-                "code": "1000",
-                "msg": "something error"
+            "error":{
+                "code":"1000",
+                "msg":"something error"
             }
-        },
-		......
-	]
+        }
+    ]
 }
 ```
 
