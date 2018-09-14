@@ -30,7 +30,7 @@
 例子
 ```
 {
-	"cmds": "[{\"cmd\":\"transfer/assets\",\"body\":{\"select\": 1}}]",
+	"cmds": "[{\"cmd\":\"transfer/assets\",\"body\":{\"select\":1}}]",
 	"apikey":"5213595xxxxedca0809axxxxxaba7580xxxxxa6",
 	"sign":"6a21e39e3f68b6fc2227c4074c7e6a6c" //用您的apisecret签名cmds的结果
 }
@@ -60,7 +60,7 @@ API 请求在通过 Internet 发送的过程中极有可能被篡改。为了确
 2. 格式化`cmds`
 ```
 {
-	"cmds": "[{\"cmd\":\"transfer/assets\",\"body\":{\"select\": 1}}]", //js用 JSON.stringify()进行格式化
+	"cmds": "[{\"cmd\":\"transfer/assets\",\"body\":{\"select\":1}}]", //js用 JSON.stringify()进行格式化
 	"apikey":"",
 	"sign":""
 }
@@ -68,7 +68,7 @@ API 请求在通过 Internet 发送的过程中极有可能被篡改。为了确
 3. 填写您申请的`apikey`
 ```
 {
-	"cmds": "[{\"cmd\":\"transfer/assets\",\"body\":{\"select\": 1}}]",
+	"cmds": "[{\"cmd\":\"transfer/assets\",\"body\":{\"select\":1}}]",
 	"apikey":"5213595xxxxedca0809axxxxxaba7580xxxxxa6",
 	"sign":""
 }
@@ -76,7 +76,7 @@ API 请求在通过 Internet 发送的过程中极有可能被篡改。为了确
 4. 使用您申请的apisecret签名`cmds`
 ```
 {
-	"cmds": "[{\"cmd\":\"transfer/assets\",\"body\":{\"select\": 1}}]",
+	"cmds": "[{\"cmd\":\"transfer/assets\",\"body\":{\"select\":1}}]",
 	"apikey":"5213595xxxxedca0809axxxxxaba7580xxxxxa6",
 	"sign":"6a21e39e3f68b6fc2227c4074c7e6a6c"
 }
@@ -86,7 +86,7 @@ API 请求在通过 Internet 发送的过程中极有可能被篡改。为了确
 
 要进行签名计算的字符串
 ```
-"[{\"cmd\":\"transfer/assets\",\"body\":{\"select\": 1}}]"
+"[{\"cmd\":\"transfer/assets\",\"body\":{\"select\":1}}]"
 ```
 进行签名的密钥（apisecret）
 ```
