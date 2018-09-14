@@ -57,7 +57,7 @@ cmds: 请求参数封装格式, 数组类型, 使用时必须先序列化，数�
 cmd: API接口名，请参考API Reference
 body: cmd对应的请求参数，请参考API_Reference
 apikey: 系统给您分配的 apikey
-sign: 使用系统分配给您的 api secret 签名(序列化后的)cmds的结果
+sign: 使用系统分配给您的 api secret 签名(格式化后的)cmds的结果
 ```
 
 ### 结果返回
