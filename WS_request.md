@@ -8,6 +8,19 @@
 ### 2. 数据压缩
 WebSocket API 返回的所有数据都进行了 GZIP 压缩，需要 client 在收到数据之后解压，推荐使用pako。（[【pako】](https://github.com/nodeca/pako) 是一个支持压缩和解压 GZIP 的库）
 
+注：Server对压缩的数据进行一次BASE64编码，Client解压前需要先解码BASE64.
+
+解压缩例子 (nodejs实现)
+```
+let data = msg.data; // from Server
+let text = pako.inflate(Buffer.from(data, 'base64'), {
+    to: 'string'
+});
+
+let recvMsg = JSON.parse(text); // raw data
+
+```
+
 ### 3. WebSocket库
 [【ws】](https://github.com/websockets/ws) 是 Node.js 下的 WebSocket 库。
 
