@@ -639,7 +639,335 @@ POST请求方法：transfer/assets
 }
 ```
 
-### 提现信息
+### 充值
+POST https://api.bibox.com/v1/transfer
+
+
+请求参数
+
+| 参数名称        | 是否必须 | 类型   | 描述 | 默认值  | 取值范围 |
+| ----------- | ---- | ---- | ------------ | ---- | ---- |
+| coin_symbol     | true  | string |  充值币种   |       |  BIX, BTC, ...        |
+
+
+POST请求方法：transfer/transferIn
+
+返回结果说明
+```
+{
+    "result":"xxxxxxxxxxxxxxxxx", //充值地址
+    "cmd":"transfer/transferIn"
+}
+```
+示例
+```
+// Request
+{
+    "cmd": "transfer/transferIn"
+    "body":{
+        "coin_symbol":"BIX"
+    }
+}
+
+// Response
+{
+    "result":"xxxxxxxxxxxxxxxxx", //充值地址
+    "cmd":"transfer/transferIn"
+}
+```
+
+### 提现
+POST https://api.bibox.com/v1/transfer
+
+
+请求参数
+
+| 参数名称        | 是否必须 | 类型   | 描述 | 默认值  | 取值范围 |
+| ----------- | ---- | ---- | ------------ | ---- | ---- |
+| coin_symbol     | true  | string |  提现币种   |       |  BIX, BTC, ...        |
+| amount     | true  | double |  提现数量   |       |  需大于各币种最小提现数量        |
+| totp_code     | true  | integer |  google验证码   |       |        |
+| trade_pwd     | true  | string |  资金密码   |       |        |
+| addr     | true  | string |  提现地址   |       |  币种合法地址       |
+| addr_remark     | true  | string |  提现地址备注名称   |       |        |
+| memo     | false  | string |  提现标签   |       |  一些币种提现必须指定标签，与地址组合标识唯一性，比如EOS    |
+
+
+POST请求方法：transfer/transferOut
+
+返回结果说明
+```
+{
+    "result":228   //提现id
+    "cmd":"transfer/transferOut"
+}
+```
+示例
+```
+// Request
+{
+    "cmd": "transfer/transferOut"
+    "body":{
+        "coin_symbol":"BIX",
+        "amount":1,
+        "totp_code":703634,
+        "trade_pwd":"12345678",
+        "addr":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "addr_remark":"bibox-1",
+        "memo":"",
+    }
+}
+
+// Response
+{
+    "result":228   //提现id
+    "cmd":"transfer/transferOut"
+}
+```
+
+### 查询充值记录
+POST https://api.bibox.com/v1/transfer
+
+
+请求参数
+
+| 参数名称        | 是否必须 | 类型   | 描述 | 默认值  | 取值范围 |
+| ----------- | ---- | ---- | ------------ | ---- | ---- |
+| filter_type     | true  | integer |  充值记录筛选   |    0   |   0-全部，1-充值进行中，2-充值到账，3-充值失败       |
+| coin_symbol     | false  | string |  充值币种   |       |  BIX, ETH, ...        |
+| page     | true  | integer |  第几页   |       |  从1开始    |
+| size     | true  | integer |  每页数量   |       |  1-50    |
+
+POST请求方法：transfer/transferInList
+
+返回结果说明
+```
+{
+    "result":{
+        "count":2,
+        "page":1,
+        "items":[
+            {
+                "coin_symbol":"ETH",                        // 充值币种
+                "to_address":"xxxxxxxxxxxxxxxxxxxxxxxxxx",  // 充值地址
+                "amount":"1.00000000",                      // 充值数量
+                "confirmCount":"15",                        // 充值确认数
+                "createdAt":1540641511000,
+                "status":2                                 // 充值状态,  1-充值进行中，2-充值到账，3-充值失败
+            },
+            {
+                "coin_symbol":"BIX",
+                "to_address":"xxxxxxxxxxxxxxxxxxxxxxxxxx",
+                "amount":"1.00000000",
+                "confirmCount":"15",
+                "createdAt":1540622460000,
+                "status":2
+            }
+        ]
+    },
+    "cmd":"transfer/transferInList"
+}
+```
+示例
+```
+// Request
+{
+    "cmd": "transfer/transferInList"
+    "body": {
+        "filter_type": 0,
+        "page": 1,
+        "size": 10,
+    }
+}
+
+// Response
+{
+    "result":{
+        "count":2,
+        "page":1,
+        "items":[
+            {
+                "coin_symbol":"ETH",                        // 充值币种
+                "to_address":"xxxxxxxxxxxxxxxxxxxxxxxxxx",  // 充值地址
+                "amount":"1.00000000",                      // 充值数量
+                "confirmCount":"15",                        // 充值确认数
+                "createdAt":1540641511000,
+                "status":2                                 // 充值状态,  1-充值进行中，2-充值到账，3-充值失败
+            },
+            {
+                "coin_symbol":"BIX",
+                "to_address":"xxxxxxxxxxxxxxxxxxxxxxxxxx",
+                "amount":"1.00000000",
+                "confirmCount":"15",
+                "createdAt":1540622460000,
+                "status":2
+            }
+        ]
+    },
+    "cmd":"transfer/transferInList"
+}
+```
+
+### 查询提现记录
+POST https://api.bibox.com/v1/transfer
+
+
+请求参数
+
+| 参数名称        | 是否必须 | 类型   | 描述 | 默认值  | 取值范围 |
+| ----------- | ---- | ---- | ------------ | ---- | ---- |
+| filter_type     | true  | integer |  提现记录筛选   |    0   |   0-全部，1-提现进行中，2-提现成功，3-提现失败       |
+| coin_symbol     | false  | string |  提现币种   |       |  BIX, ETH, ...        |
+| page     | true  | integer |  第几页   |       |  从1开始    |
+| size     | true  | integer |  每页数量   |       |  1-50    |
+
+POST请求方法：transfer/transferOutList
+
+返回结果说明
+```
+{
+    "result":{
+        "count":2,
+        "page":1,
+        "items":[
+            {
+                "coin_symbol":"ETH",                        // 提现币种
+                "to_address":"xxxxxxxxxxxxxxxxxxxxxxxxxx",  // 提现地址
+                "amount":"1.00000000",                      // 提现数量
+                "fee":"0.00000000",                         // 提现手续费
+                "createdAt":1540641511000,
+                "memo":"",
+                "status":-2                                 // 提现状态,  -2：审核不通过；-1: 用户撤销；0:待审核; 1:审核通过（待发币）;  2: 发币中； 3：发币完成'
+            },
+            {
+                "coin_symbol":"BIX",
+                "to_address":"xxxxxxxxxxxxxxxxxxxxxxxxxx",
+                "amount":"1.00000000",
+                "fee":"0.00000000",
+                "createdAt":1540622460000,
+                "memo":"",
+                "status":3
+            }
+        ]
+    },
+    "cmd":"transfer/transferOutList"
+}
+```
+示例
+```
+// Request
+{
+    "cmd": "transfer/transferOutList"
+    "body": {
+        "filter_type": 0,
+        "page": 1,
+        "size": 10,
+    }
+}
+
+// Response
+{
+    "result":{
+        "count":2,
+        "page":1,
+        "items":[
+            {
+                "coin_symbol":"ETH",                        // 提现币种
+                "to_address":"xxxxxxxxxxxxxxxxxxxxxxxxxx",  // 提现地址
+                "amount":"1.00000000",                      // 提现数量
+                "fee":"0.00000000",                         // 提现手续费
+                "createdAt":1540641511000,
+                "memo":"",
+                "status":-2                                 // 提现状态,  -2：审核不通过；-1: 用户撤销；0:待审核; 1:审核通过（待发币）;  2: 发币中； 3：发币完成'
+            },
+            {
+                "coin_symbol":"BIX",
+                "to_address":"xxxxxxxxxxxxxxxxxxxxxxxxxx",
+                "amount":"1.00000000",
+                "fee":"0.00000000",
+                "createdAt":1540622460000,
+                "memo":"",
+                "status":3
+            }
+        ]
+    },
+    "cmd":"transfer/transferOutList"
+}
+```
+
+### 获取币种配置
+POST https://api.bibox.com/v1/transfer
+
+
+请求参数
+
+| 参数名称        | 是否必须 | 类型   | 描述 | 默认值  | 取值范围 |
+| ----------- | ---- | ---- | ------------ | ---- | ---- |
+| coin_symbol     | false  | string |  币种   |       | BIX, ETH...  |
+
+POST请求方法：transfer/coinConfig
+
+返回结果说明
+```
+{
+    "result":[
+      	{
+            "coin_symbol":"BTC",
+            "original_decimals":8,              //币种原值精度
+            "enable_deposit":1,                 //是否可充值，0-禁止，1-可以
+            "enable_withdraw":1,                //是否可提现，0-禁止，1-可以
+            "withdraw_fee":0.0005,              //提现手续费
+            "withdraw_min":0.005                //最小提现数量
+        },
+        {
+            "coin_symbol":"BIX",
+            "original_decimals":18,
+            "enable_deposit":0,
+            "enable_withdraw":0,
+            "withdraw_fee":2,
+            "withdraw_min":10
+        },
+        ... //其他币种配置信息
+    ],
+    "cmd":"transfer/coinConfig"
+}
+```
+示例
+```
+// Request
+{
+    "cmd": "transfer/coinConfig"
+    "body": {
+        
+    }
+}
+
+// Response
+{
+    "result":[
+      	{
+            "coin_symbol":"BTC",
+            "original_decimals":8,              //币种原值精度
+            "enable_deposit":1,                 //是否可充值，0-禁止，1-可以
+            "enable_withdraw":1,                //是否可提现，0-禁止，1-可以
+            "withdraw_fee":0.0005,              //提现手续费
+            "withdraw_min":0.005                //最小提现数量
+        },
+        {
+            "coin_symbol":"BIX",
+            "original_decimals":18,
+            "enable_deposit":0,
+            "enable_withdraw":0,
+            "withdraw_fee":2,
+            "withdraw_min":10
+        },
+        ... //其他币种配置信息
+    ],
+    "cmd":"transfer/coinConfig"
+}
+```
+
+### 查询某一条提现记录
 POST https://api.bibox.com/v1/transfer
 
 
