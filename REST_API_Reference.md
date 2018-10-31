@@ -816,7 +816,7 @@ POST https://api.bibox.com/v1/transfer
 
 | 参数名称        | 是否必须 | 类型   | 描述 | 默认值  | 取值范围 |
 | ----------- | ---- | ---- | ------------ | ---- | ---- |
-| filter_type     | true  | integer |  提现记录筛选   |    0   |   0-全部，1-提现进行中，2-提现成功，3-提现失败       |
+| filter_type     | false  | integer |  提现记录筛选   |       |   -2：审核不通过；-1: 用户撤销；0:待审核; 1:审核通过（待发币）;  2: 发币中； 3：发币完成       |
 | coin_symbol     | false  | string |  提现币种   |       |  BIX, ETH, ...        |
 | page     | true  | integer |  第几页   |       |  从1开始    |
 | size     | true  | integer |  每页数量   |       |  1-50    |
@@ -837,7 +837,7 @@ POST请求方法：transfer/transferOutList
                 "fee":"0.00000000",                         // 提现手续费
                 "createdAt":1540641511000,
                 "memo":"",
-                "status":-2                                 // 提现状态,  -2：审核不通过；-1: 用户撤销；0:待审核; 1:审核通过（待发币）;  2: 发币中； 3：发币完成'
+                "status":-2                                 // 提现状态,  -2：审核不通过；-1: 用户撤销；0:待审核; 1:审核通过（待发币）;  2: 发币中； 3：发币完成
             },
             {
                 "coin_symbol":"BIX",
@@ -859,7 +859,6 @@ POST请求方法：transfer/transferOutList
 {
     "cmd": "transfer/transferOutList"
     "body": {
-        "filter_type": 0,
         "page": 1,
         "size": 10,
     }
