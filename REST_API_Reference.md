@@ -733,7 +733,7 @@ POST https://api.bibox.com/v1/transfer
 
 | 参数名称        | 是否必须 | 类型   | 描述 | 默认值  | 取值范围 |
 | ----------- | ---- | ---- | ------------ | ---- | ---- |
-| filter_type     | true  | integer |  充值记录筛选   |    0   |   0-全部，1-充值进行中，2-充值到账，3-充值失败       |
+| filter_type     | false  | integer |  充值记录筛选   |    0   |   0-全部，1-充值进行中，2-充值到账，3-充值失败       |
 | coin_symbol     | false  | string |  充值币种   |       |  BIX, ETH, ...        |
 | page     | true  | integer |  第几页   |       |  从1开始    |
 | size     | true  | integer |  每页数量   |       |  1-50    |
