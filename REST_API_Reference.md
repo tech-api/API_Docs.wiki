@@ -527,6 +527,40 @@ POST请求方法：api/ticker
 }
 ```
 
+### 下单限制信息
+* GET https://api.bibox.com/v1/orderpending?cmd=tradeLimit
+
+请求参数
+
+| 参数名称        | 是否必须 | 类型   | 描述 | 默认值  | 取值范围 |
+| ----------- | ---- | ---- | ------------ | ---- | ---- |
+
+
+返回结果说明
+```
+{
+    "result":{
+        "min_trade_price":{             //最小下单价格
+            "default":"0.00000001",     //普通交易对最小下单价格限制0.00000001
+            "USDT":"0.0001",            //USDT交易区最下下单价格限制0.0001，超过0.0001的小数部分会自动舍弃，适用于所有以USDT计价的交易对
+            "DAI":"0.0001"              //DAI交易区最小下单价格限制0.0001，超过0.0001的小数部分会自动舍弃，适用于所有以DAI计价的交易对
+        },
+        "min_trade_amount":{            //最小下单数量
+            "default":"0.0001"          //最小下单数量限制0.0001，超过0.0001的小数部分会自动舍弃，适用于所有交易对
+        },
+        "min_trade_money":{             //最小下单金额 (money = price * amount)
+            "USDT":"1",                 //USDT交易区最小下单金额限制为1
+            "DAI":"1",                  //DAI交易区最小下单金额限制为1，以此类推
+            "GUSD":"1",
+            "BIX":"3",
+            "BTC":"0.0002",
+            "ETH":"0.005"
+        }
+    },
+    "cmd":"tradeLimit"
+}
+```
+
 ## 用户资产信息(需要apikey)
 ### 普通账户资产
 POST https://api.bibox.com/v1/transfer
@@ -1108,7 +1142,6 @@ POST请求方法：orderpending/cancelTrade
     "cmd":"orderpending/cancelTrade"
 }
 ```
-
 
 ### 当前委托
 POST https://api.bibox.com/v1/orderpending
