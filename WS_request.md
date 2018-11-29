@@ -29,16 +29,15 @@ WebSocket API 支持双向心跳，无论是 Server 还是 Client 都可以发�
 
 WebSocket Server 发送心跳：
 ```
-{"ping": 1536743613834} // ws.ping(1536743613834)
+{"ping": 1536743613834}
 ```
 
  WebSocket Client 会返回：
 ```
  {"pong": 1536743613834}
 ```
-注：WebSocket库已经实现`ping-pong`机制，Server发起`ping` message后，如果连接正常，WebSocket会自动回复`pong` message。
 
-注：返回的数据里面的 `"pong"` 的值为收到的 `"ping"` 的值
+注：返回的数据里 `"pong"` 的值为收到的 `"ping"` 的值
 
 注：WebSocket Client 和 WebSocket Server 建立连接之后，WebSocket Server 每隔 `10s`（这个频率可能会变化）会向 WebSocket Client 发起一次心跳，WebSocket Client 忽略心跳2次后，WebSocket Server 将会主动断开连接。
 ```
@@ -83,7 +82,7 @@ WebSocket Server 发送心跳：
 
 WebSocket Client 发送心跳：
 ```
-{"ping": 1536743614839} // ws.ping(1536743614839)
+{"ping": 1536743614839}
 ```
 
 WebSocket Server 会返回：
