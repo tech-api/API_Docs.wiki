@@ -518,3 +518,218 @@ data说明
     }
 }]
 ```
+
+## 订阅 Login 数据 bibox_sub_spot_ALL_ALL_login
+
+```
+{
+  "event": "addChannel",
+  "channel": "bibox_sub_spot_ALL_ALL_login",
+  "apikey": "thisisyourapikey",
+  "sign": "thisissigneddata"
+}
+```
+
+| 参数名称         | 是否必须  | 类型     | 描述                | 默认值   | 取值范围                                     |
+| ------------ | ----- | ------ | ----------------- | ----- | ---------------------------------------- |
+| apikey       | true  | string | 您在Bibox交易所申请的apikey                |       | |
+| sign       | true  | string | 使用您在Bibox交易所申请的apisecret对整个请求数据进行签名                |       | |
+
+注：订阅Login会推送与用户有关的消息，包括：资产，委托单，成交历史
+
+**签名步骤**
+
+1.签名前数据
+```
+{
+  "event": "addChannel",
+  "channel": "bibox_sub_spot_ALL_ALL_login",
+  "apikey": "thisisyourapikey"
+}
+```
+2.根据key**升序排列**
+```
+{
+  "apikey": "thisisyourapikey",
+  "channel": "bibox_sub_spot_ALL_ALL_login",
+  "event": "addChannel"
+}
+```
+3.格式化待签名数据并签名
+```
+let data = {
+             "apikey": "thisisyourapikey",
+             "channel": "bibox_sub_spot_ALL_ALL_login",
+             "event": "addChannel"
+           };
+let secret = "thisisyourapisecret";
+let sign = CryptoJS.HmacMD5(JSON.stringify(data), secret).toString(); // 签名结果 thisissigneddata
+```
+4.添加签名结果到请求参数
+```
+{
+  "event": "addChannel",
+  "channel": "bibox_sub_spot_ALL_ALL_login",
+  "apikey": "thisisyourapikey",
+  "sign": "thisissigneddata"
+}
+```
+
+完整签名例子 (nodejs实现)
+
+```js
+
+let CryptoJS = require("crypto-js");
+
+function getSign(data) {
+    let secret = "your apisecret";
+    let sdic = Object.keys(data).sort();//sort in ascending
+    let dataTmp = {};
+    for(let ki in sdic){
+        dataTmp[sdic[ki]] = data[sdic[ki]];
+    }
+    return CryptoJS.HmacMD5(JSON.stringify(dataTmp), secret).toString();
+}
+
+let data = {
+   "event": "addChannel",
+   "channel": 'bibox_sub_spot_ALL_ALL_login',
+   "apikey": "your apikey"
+};
+let sign = getSign(data);//return the signed data
+data.sign = sign;
+
+```
+
+**请求 Login 数据的例子**
+
+正确订阅
+```
+{
+  "event": "addChannel",
+  "channel": "bibox_sub_spot_ALL_ALL_login",
+  "apikey": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "sign": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+}
+```
+
+订阅成功返回
+```
+[{
+    "channel": "bibox_sub_spot_ALL_ALL_login",
+    "data_type": 0,
+    "data":{ result: '订阅成功' }
+}]
+```
+
+之后每当 用户资产、委托单、成交历史 有更新时，client 都会收到数据，例子
+
+现货账户资产
+```
+[{
+     "channel":"bibox_sub_spot_ALL_ALL_login",
+     "binary":"0",                              //是否推送压缩数据，0-不压缩，1-压缩
+     "data_type":1,
+     "data":{
+         "assets":{                             //资产类型
+             "normal":{                         //现货账户资产
+                 "BIX":{
+                     "balance":"497.59601765",  //可用资产
+                     "freeze":"0.00000000"      //冻结资产   
+                 },
+                 "USDT":{
+                     "balance":"20.52027574",
+                     "freeze":"22.12000000"
+                 }
+             }
+         }
+     }
+ }]
+```
+
+信用账户资产
+```
+[{
+     "channel":"bibox_sub_spot_ALL_ALL_login",
+     "binary":"0",
+     "data_type":1,
+     "data":{
+         "assets":{                                 //资产类型
+             "credit":{                             //信用账户资产
+                 "BIX_USDT":{                       //交易对
+                     "BIX":{
+                         "balance":"681.74441804",  //可用资产
+                         "freeze":"0.00000000"      //冻结资产
+                     },
+                     "USDT":{
+                         "balance":"0.21698199",
+                         "freeze":"0.00000000"
+                     }
+                 },
+                 "BTC_USDT":{
+                     "BTC":{
+                         "balance":"100",
+                         "freeze":"0.00000000"
+                     },
+                     "USDT":{
+                         "balance":"10",
+                         "freeze":"0.00000000"
+                     }
+                 }
+             }
+         }
+     }
+ }]
+```
+注：信用账户资产以交易对区分，不同交易对下的相同币种（比如BIX_USDT与BTC_USDT的相同币种USDT）互不相关。
+
+委托单
+```
+[{
+     "channel":"bibox_sub_spot_ALL_ALL_login",
+     "binary":"0",
+     "data_type":1,
+     "data":{
+         "orderpending":{                           //委托单类型
+             "id":159,
+             "createdAt": 1512756997000,
+             "account_type":0,                       //账户类型 0-普通账户
+             "coin_symbol":"LTC",                    //交易币种
+             "currency_symbol":"BTC",                //定价币种
+             "order_side":2,                         //交易方向，1-买，2-卖
+             "order_type":2,                         //订单类型，2-限价单
+             "price":"0.00900000",                   //委托价格，市价单是0
+             "amount":"1.00000000",                  //委托数量，市价买单是0
+             "money":"0.00900000",                   //委托金额，市价卖单是0
+             "deal_amount":"0.00000000",             //已成交数量
+             "deal_percent":"0.00%",                 //成交百分比
+             "unexecuted":"0.00000000",              //未成交数量
+             "status":1                              //状态，1-待成交，2-部分成交，3-完全成交，4-部分撤销，5-完全撤销，6-待撤销
+         }
+     }
+ }]
+```
+
+成交历史
+```
+[{
+     "channel":"bibox_sub_spot_ALL_ALL_login",
+     "binary":"0",
+     "data_type":1,
+     "data":{
+         "history":{                                    //成交历史
+             "id":228,
+             "createdAt": 1512756997000,
+             "account_type":0,                           //账户类型 0-普通账户
+             "coin_symbol":"LTC",                        //交易币种
+             "currency_symbol":"BTC",                    //定价币种
+             "order_side":2,                             //交易方向，1-买，2-卖
+             "order_type":2,                             //订单类型，2-限价单
+             "price":"0.00886500",                       //成交价格
+             "amount":"1.00000000",                      //成交量
+             "money":"0.00886500",                       //成交额，单位是定价币种
+             "fee":0                                     //手续费
+         }
+     }
+}]
+```
