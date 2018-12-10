@@ -5,8 +5,8 @@
 
 ## 市场行情(不需要apikey)
 ### 网络测试
-* GET https://api.bibox.com/v1/public?cmd=ping
-* POST https://api.bibox.com/v1/public
+* GET https://api.bibox.com/v1/mdata?cmd=ping
+* POST https://api.bibox.com/v1/mdata
 
 请求参数
 
