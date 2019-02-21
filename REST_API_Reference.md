@@ -2,7 +2,7 @@
 
 > 重要：完整的请求格式请参考[API请求、返回格式说明](https://github.com/Biboxcom/API_Docs/wiki/REST_Request_Response)，以下描述API接口时只列出部分。
 
-
+# 币币交易
 ## 市场行情(不需要apikey)
 ### 网络测试
 * GET https://api.bibox.com/v1/mdata?cmd=ping
@@ -1474,4 +1474,552 @@ POST请求方法：orderpending/orderHistoryList
     },
     "cmd":"orderpending/orderHistoryList"
 }
+```
+
+
+# 信用交易
+## 放款(需要apikey)
+
+### 发布预定放贷信息
+POST https://api.bibox.com/v1/credit
+
+请求参数
+
+| 参数名称        | 是否必须 | 类型   | 描述 | 默认值  | 取值范围 |
+| ----------- | ---- | ---- | ------------ | ---- | ---- |
+| coin_symbol     | true  | string |  交易币种   |       |  USDT, EOS, ...        |
+| amount     | true  | double |  放款数量   |       |          |
+| interest_rate     | true  | double |  放款利率   |       |      |
+| is_insurance     | true  | integer |  是否开启保险   |       |  0或1    |
+| force     | true  | integer |     |       |   1   |
+
+
+POST请求方法：lendOrderbook/publish
+
+返回结果说明
+```
+
+```
+示例
+```
+// Request
+{
+    "cmd":"lendOrderbook/publish",
+    "body":{
+        "coin_symbol":"EOS",
+        "amount":"5",
+        "interest_rate":0.001,
+        "is_insurance":1,
+        "force":1
+    }
+}
+
+// Response
+{
+    "result":"操作成功",
+    "cmd":"lendOrderbook/publish"
+}
+
+```
+
+### 撤销预定放贷信息
+POST https://api.bibox.com/v1/credit
+
+请求参数
+
+| 参数名称        | 是否必须 | 类型   | 描述 | 默认值  | 取值范围 |
+| ----------- | ---- | ---- | ------------ | ---- | ---- |
+| orderbook_id     | true  | integer |  订单id   |       |      |
+
+
+POST请求方法：lendOrderbook/cancel
+
+返回结果说明
+```
+
+```
+示例
+```
+// Request
+{
+    "cmd":"lendOrderbook/cancel",
+    "body":{
+        "orderbook_id":9064
+    }
+}
+
+// Response
+{
+    "result":"操作成功",
+    "cmd":"lendOrderbook/cancel"
+}
+
+```
+### 获取自己的预定放贷信息
+POST https://api.bibox.com/v1/credit
+
+请求参数
+
+| 参数名称        | 是否必须 | 类型   | 描述 | 默认值  | 取值范围 |
+| ----------- | ---- | ---- | ------------ | ---- | ---- |
+| coin_symbol     | true  | string |  交易币种   |       |  USDT, EOS, ...        |
+| status     | true  | integer或integerArray |  订单状态   |       |  0未成交, 1部分成交, 2已完成    |
+| page     | true  | integer |  第几页   |       |  从1开始    |
+| size     | true  | integer |  每页数量   |       |  1-50    |
+
+
+POST请求方法：lendOrderbook/get
+
+返回结果说明
+```
+
+```
+示例
+```
+// Request
+{
+    "cmd":"lendOrderbook/get",
+    "body":{
+        "page":1,
+        "status":[
+            0,
+            1
+        ],
+        "coin_symbol":"EOS",
+        "size":50
+    }
+}
+
+// Response
+{
+    "result":{
+        "count":1,
+        "page":1,
+        "items":[
+            {
+                "id":1,
+                "user_id":10000000,
+                "coin_id":61,
+                "coin_symbol":"EOS",
+                "amount":5, // 待成交数量
+                "amount_finish":0, // 已成交数量
+                "interest_rate":0.001, // 利率
+                "period":7,
+                "expireAt":"2018-12-29T10:59:18.000Z", 
+                "status":0,
+                "createdAt":"2018-12-22T10:59:18.000Z" 
+            }
+        ],
+        "validSymbols":[
+            "EOS"
+        ]
+    },
+    "cmd":"lendOrderbook/get"
+}
+
+```
+### 获取自己的放贷信息
+POST https://api.bibox.com/v1/credit
+
+请求参数
+
+| 参数名称        | 是否必须 | 类型   | 描述 | 默认值  | 取值范围 |
+| ----------- | ---- | ---- | ------------ | ---- | ---- |
+| coin_id     | true  | integer |  交易币种id   |       |  USDT, EOS, ...        |
+| status     | true  | integer或integerArray |  订单状态   |       |  0待收款, 1部分收款, 2已全部收款    |
+| page     | true  | integer |  第几页   |       |  从1开始    |
+| size     | true  | integer |  每页数量   |       |  1-50    |
+
+
+POST请求方法：lendOrder/get
+
+返回结果说明
+```
+
+```
+示例
+```
+// Request
+{
+    "cmd":"lendOrder/get",
+    "body":{
+        "page":1,
+        "status":[
+            0,
+            1
+        ],
+        "coin_symbol":"EOS",
+        "size":1
+    }
+}
+
+// Response
+
+```
+
+### 获取自己的放贷资产信息
+POST https://api.bibox.com/v1/credit
+
+请求参数
+
+| 参数名称        | 是否必须 | 类型   | 描述 | 默认值  | 取值范围 |
+| ----------- | ---- | ---- | ------------ | ---- | ---- |
+| coin_symbol     | true  | string |  交易币种   |       |  USDT, EOS, ...        |
+
+POST请求方法：transferAssets/lendAssets
+
+返回结果说明
+```
+
+```
+示例
+```
+// Request
+{
+    "cmd":"transferAssets/lendAssets",
+    "body":{
+        "coin_symbol":"EOS"
+    }
+}
+
+// Response
+{
+    "result":{
+        "balance":"1.52319980", // 可用余额
+        "lend":"0.00000000", // 待收贷款数量
+        "lend_book":"0.00000000", // 预订贷款数量
+        "interest":"0.00000000", // 待收利息
+        "lend_receipt":"1.44000000", // 已收贷款数量
+        "interest_receipt":"0.16115200" // 已收利息
+    },
+    "cmd":"transferAssets/lendAssets"
+}
+
+```
+
+## 借款(需要apikey)
+### 发起借贷
+POST https://api.bibox.com/v1/credit
+
+请求参数
+
+| 参数名称        | 是否必须 | 类型   | 描述 | 默认值  | 取值范围 |
+| ----------- | ---- | ---- | ------------ | ---- | ---- |
+| coin_symbol     | true  | string |  交易币种   |       |  USDT, EOS, ...        |
+| pair     | true  | string |  交易对   |       |  BTC_USDT, ETH_USDT, ...        |
+| amount     | false  | double |  借款数量   |       |          |
+| interest_rate     | true  | double |  借款利率   |       |      |
+
+
+POST请求方法：borrowOrder/book
+
+返回结果说明
+```
+
+```
+示例
+```
+// Request
+{
+    "cmd":"borrowOrder/book",
+    "body":{
+        "interest_rate":0.0001,
+        "amount":"5",
+        "coin_symbol":"EOS",
+        "pair":"EOS_USDT"
+    }
+}
+
+// Response
+{
+    "result":"操作成功",
+    "cmd":"borrowOrder/book"
+}
+
+```
+
+### 取消借贷
+POST https://api.bibox.com/v1/credit
+
+请求参数
+
+| 参数名称        | 是否必须 | 类型   | 描述 | 默认值  | 取值范围 |
+| ----------- | ---- | ---- | ------------ | ---- | ---- |
+| order_id     | true  | integer |  订单id   |       |      |
+
+
+POST请求方法：borrowOrder/cancel
+
+返回结果说明
+```
+
+```
+示例
+```
+// Request
+{
+    "cmd":"borrowOrder/cancel",
+    "body":{
+        "order_id":2809
+    }
+}
+
+// Response
+{
+    "result":"操作成功",
+    "cmd":"borrowOrder/cancel"
+}
+
+```
+
+### 还款
+POST https://api.bibox.com/v1/credit
+
+请求参数
+
+| 参数名称        | 是否必须 | 类型   | 描述 | 默认值  | 取值范围 |
+| ----------- | ---- | ---- | ------------ | ---- | ---- |
+| order_id     | true  | integer |  借款单id   |       |          |
+| amount     | true  | double |  还款数量   |       |      |
+
+POST请求方法：borrowOrder/refund
+
+返回结果说明
+```
+
+```
+示例
+```
+// Request
+{
+    "cmd":"borrowOrder/refund",
+    "body":{
+        "order_id":1,
+        "amount":"5.0036"
+    }
+}
+
+// Response
+{
+    "result":"操作成功",
+    "cmd":"borrowOrder/refund"
+}
+
+```
+
+### 获取自己的借贷信息
+POST https://api.bibox.com/v1/credit
+
+请求参数
+
+| 参数名称        | 是否必须 | 类型   | 描述 | 默认值  | 取值范围 |
+| ----------- | ---- | ---- | ------------ | ---- | ---- |
+| coin_symbol     | true  | string |  交易币种   |       |  USDT, EOS, ...        |
+| pair     | true  | string |  交易对   |       |  BTC_USDT, ETH_USDT, ...        |
+| status     | true  | integer或integerArray |  订单状态   |       |  0未成交, 1借款成功, 2部分还款, 3-6已完成    |
+| page     | true  | integer |  第几页   |       |  从1开始    |
+| size     | true  | integer |  每页数量   |       |  1-50    |
+
+
+POST请求方法：borrowOrder/get
+
+返回结果说明
+```
+ 0未成交, 1借款成功, 2部分还款, 3-6已完成
+```
+示例
+```
+// Request
+{
+    "cmd":"borrowOrder/get",
+    "body":{
+        "page":1,
+        "status":[
+            1,
+            2
+        ],
+        "size":1,
+        "pair":"EOS_USDT"
+    }
+}
+
+// Response
+{
+    "result":{
+        "count":1,
+        "page":1,
+        "items":[
+            {
+                "id":1,
+                "user_id":1000,
+                "coin_id":61,
+                "coin_symbol":"EOS",
+                "pair":"EOS_USDT",
+                "amount":"5", //待还款数量
+                "amount_refund":0, //已还款数量
+                "interest_rate":0.0001,
+                "interest":0, //待还手续费
+                "interest_refund":0, //已还手续费
+                "period":7,
+                "expireAt":"2018-12-22T11:09:22.000Z", // 到期还款时间
+                "status":0,
+                "createdAt":"2018-12-22T11:09:22.000Z"
+            }
+        ],
+        "validSymbols":[
+            {
+                "coin_symbol":"EOS",
+                "pair":"EOS_USDT"
+            }
+        ]
+    },
+    "cmd":"borrowOrder/get"
+}
+
+```
+
+### 获取信用交易深度
+POST https://api.bibox.com/v1/credit
+
+请求参数
+
+| 参数名称        | 是否必须 | 类型   | 描述 | 默认值  | 取值范围 |
+| ----------- | ---- | ---- | ------------ | ---- | ---- |
+| coin_symbol     | true  | string |  交易币种   |       |  USDT, EOS, ...        |
+| pair     | true  | string |  交易对   |       |  BTC_USDT, ETH_USDT, ...        |
+
+POST请求方法：borrowDepth/get
+
+返回结果说明
+```
+
+```
+示例
+```
+// Request
+{
+    "cmd":"borrowDepth/get",
+    "body":{
+        "coin_symbol":"EOS",
+        "pair":"EOS_USDT"
+    }
+}
+
+// Response
+{
+    "result":{
+        "lend":[ // 放款深度
+            {
+                "interest_rate":"0.07", //放款利率
+                "total":"5.20000000", // 放款数量
+                "number":1
+            },
+            {
+                "interest_rate":"0.08",
+                "total":"21657.73800000",
+                "number":19
+            }
+        ],
+        "borrow":[// 借款深度
+            {
+                "interest_rate":"0.01", // 借款利率
+                "total":"5.00000000", // 借款数量
+                "number":1
+            }
+        ],
+        "history":[// 成交历史
+            {
+                "interest_rate":0.0008, 
+                "amount":"26.480", 
+                "createdAt":"2018-12-19T22:05:21.000Z"
+            },
+            {
+                "interest_rate":0.0008,
+                "amount":"6000.000",
+                "createdAt":"2018-12-19T10:24:27.000Z"
+            }
+        ]
+    },
+    "cmd":"borrowDepth/get"
+}
+
+```
+
+### 获取信用账户资产
+POST https://api.bibox.com/v1/credit
+
+请求参数
+
+| 参数名称        | 是否必须 | 类型   | 描述 | 默认值  | 取值范围 |
+| ----------- | ---- | ---- | ------------ | ---- | ---- |
+| coin_symbol     | true  | string |  交易币种   |       |  BTC, EOS, ...        |
+| currency_symbol     | true  | string |  定价币种   |       |  USDT        |
+
+POST请求方法：transferAssets/borrowAssets
+
+返回结果说明
+```
+
+```
+示例
+```
+// Request
+{
+    "cmd":"transferAssets/borrowAssets",
+    "body":{
+        "coin_symbol":"EOS",
+        "currency_symbol":"USDT"
+    }
+}
+
+// Response
+{
+    "result":{
+        "pair":"EOS_USDT",
+        "currency_deposit":"13.02329860", 
+        "currency_borrow":"0.00000000",
+        "currency_can_borrow":"13.0232986",
+        "currency_borrow_book":"13.0232986",
+        "margin_radio":"-1", // 保证金率 -1代表无限大
+        "leverage_ratio":3,
+        "force_price":"0",
+        "bust_price":"0",
+        "items":[
+            {
+                "coin_symbol":"EOS",
+                "coin_id":61,
+                "balance":"5", // 可用余额
+                "freeze":"0", // 余额冻结
+                "borrow":"0", // 借款数量
+                "can_transfer_credit":"0",
+                "can_transfer_main":"1.52319980",
+                "can_borrow":"5", // 可借数量
+                "borrow_book":"5.00000000", // 预订借款数量
+                "force_price":"0", // 强平价格
+                "bust_price":"0", 
+                "price":"2.60465972",
+                "interest":"0.00000000", // 待还利息
+                "total":"5.00000000" // 总额
+            },
+            {
+                "coin_symbol":"USDT",
+                "coin_id":60,
+                "balance":"0",
+                "freeze":"0",
+                "borrow":"0",
+                "can_transfer_credit":"0",
+                "can_transfer_main":"0.00974689",
+                "can_borrow":"13.0232986",
+                "borrow_book":"0",
+                "force_price":"0",
+                "bust_price":"0",
+                "price":"1",
+                "interest":"0",
+                "total":"0.00000000"
+            }
+        ]
+    },
+    "cmd":"transferAssets/borrowAssets"
+}
+
 ```
