@@ -813,3 +813,103 @@ POST请求方法：transfer/in
     ]
 }
 ```
+
+### 通过订单号查询未成交订单
+POST https://api.bibox.com/v1/ctrade
+
+请求参数
+
+| 参数名称        | 是否必须 | 类型   | 描述 | 默认值  | 取值范围 |
+| ----------- | ---- | ---- | ------------ | ---- | ---- | 
+| ids | true | integer array | 订单号 |  |  |
+
+POST请求方法：query/orderPendingByIDs
+
+返回结果说明
+```
+{
+    "result":[
+        {
+            "result":[
+                {
+                    "id":491168, // 订单号
+                    "coin_symbol":"USDT",
+                    "pair":"4ETH_USDT", // 合约符号
+                    "order_side":1, // 挂单方向：1开多，2开空
+                    "order_type":2,
+                    "contract":3, // 委托合约张数
+                    "order_from":1,
+                    "status":1, // 0,1: 未成交，2: 部分成交, 大于3:已完成
+                    "price":"136.0000", // 委托价格
+                    "price_deal":"0.0000", // 成交均价
+                    "deal_count":0, 
+                    "contract_deal":0, // 已成交合约张数
+                    "createdAt":"2019-02-20T02:01:46.000Z",
+                    "updatedAt":"2019-02-20T02:01:46.000Z"
+                },
+                ...
+            ],
+            "cmd":"query/orderPendingByIDs",
+            "index":13
+        }
+    ]
+}
+```
+示例
+```
+// Request
+{
+    "cmd":"query/orderPendingByIDs",
+    "body":{
+        "ids":[
+            491168,
+            2
+        ]
+    },
+    "index":13
+}
+
+// Response
+{
+    "result":[
+        {
+            "result":[
+                {
+                    "id":491168, 
+                    "coin_symbol":"USDT",
+                    "pair":"4ETH_USDT", 
+                    "order_side":1, 
+                    "order_type":2,
+                    "contract":3, 
+                    "order_from":1,
+                    "status":1, 
+                    "price":"136.0000", 
+                    "price_deal":"0.0000", 
+                    "deal_count":0, 
+                    "contract_deal":0, 
+                    "createdAt":"2019-02-20T02:01:46.000Z",
+                    "updatedAt":"2019-02-20T02:01:46.000Z"
+                },
+                {
+                    "id":2,
+                    "coin_symbol":"USDT",
+                    "pair":"4BTC_USDT",
+                    "order_side":1,
+                    "order_type":2,
+                    "contract":1,
+                    "order_from":1,
+                    "status":3,
+                    "price":"3622.0000",
+                    "price_deal":"3622.0000",
+                    "deal_count":1,
+                    "contract_deal":1,
+                    "createdAt":"2019-02-15T13:10:27.000Z",
+                    "updatedAt":"2019-02-15T13:10:45.000Z"
+                }
+            ],
+            "cmd":"query/orderPendingByIDs",
+            "index":13
+        }
+    ]
+}
+```
