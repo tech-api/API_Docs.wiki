@@ -17,6 +17,8 @@
   - [主账户资金转入合约账户](#%E4%B8%BB%E8%B4%A6%E6%88%B7%E8%B5%84%E9%87%91%E8%BD%AC%E5%85%A5%E5%90%88%E7%BA%A6%E8%B4%A6%E6%88%B7)
   - [通过订单号查询未成交订单](#%E9%80%9A%E8%BF%87%E8%AE%A2%E5%8D%95%E5%8F%B7%E6%9F%A5%E8%AF%A2%E6%9C%AA%E6%88%90%E4%BA%A4%E8%AE%A2%E5%8D%95)
   - [查询市场成交记录](#%E6%9F%A5%E8%AF%A2%E5%B8%82%E5%9C%BA%E6%88%90%E4%BA%A4%E8%AE%B0%E5%BD%95)
+  - [通过订单号查询未成交订单](#%E9%80%9A%E8%BF%87%E8%AE%A2%E5%8D%95%E5%8F%B7%E6%9F%A5%E8%AF%A2%E6%9C%AA%E6%88%90%E4%BA%A4%E8%AE%A2%E5%8D%95-1)
+  - [查询个人成交记录](#%E6%9F%A5%E8%AF%A2%E4%B8%AA%E4%BA%BA%E6%88%90%E4%BA%A4%E8%AE%B0%E5%BD%95)
 
 ## 合约账户信息(需要apikey)
 ### 查询合约资产
@@ -365,6 +367,7 @@ POST https://api.bibox.com/v1/ctrade
 | price | true | string | 委托价格 |  | 大于0的数 |
 | contract | true | string | 合约张数 |  | 1,2, ... |
 | pair | true | string | 合约符号 |  | 4BTC_USDT,4ETH_USDT, ... |
+| order_from | true | integer | 6 |  | 6 |
 
 POST请求方法：order/open
 
@@ -985,6 +988,200 @@ POST请求方法：query/orderPendingByIDs
             ],
             "cmd":"deals/get",
             "index":13
+        }
+    ]
+}
+```
+
+### 通过订单号查询未成交订单
+POST https://api.bibox.com/v1/cquery
+
+请求参数
+
+| 参数名称        | 是否必须 | 类型   | 描述 | 默认值  | 取值范围 |
+| ----------- | ---- | ---- | ------------ | ---- | ---- | 
+| ids | true | integer array | 订单号 |  | 最大长度限制50单 |
+
+POST请求方法：query/orderPendingByIDs
+
+返回结果说明
+```
+{
+    "result":[
+        {
+            "result":[
+                {
+                    "id":491168, // 订单号
+                    "coin_symbol":"USDT",
+                    "pair":"4ETH_USDT", // 合约符号
+                    "order_side":1, // 挂单方向：1开多，2开空
+                    "order_type":2,
+                    "contract":3, // 委托合约张数
+                    "order_from":1,
+                    "status":1, // 0,1: 未成交，2: 部分成交, 大于3:已完成
+                    "price":"136.0000", // 委托价格
+                    "price_deal":"0.0000", // 成交均价
+                    "deal_count":0, 
+                    "contract_deal":0, // 已成交合约张数
+                    "createdAt":"2019-02-20T02:01:46.000Z",
+                    "updatedAt":"2019-02-20T02:01:46.000Z"
+                },
+                ...
+            ],
+            "cmd":"query/orderPendingByIDs",
+            "index":13
+        }
+    ]
+}
+```
+示例
+```
+// Request
+{
+    "cmd":"query/orderPendingByIDs",
+    "body":{
+        "ids":[
+            491168,
+            2
+        ]
+    },
+    "index":13
+}
+
+// Response
+{
+    "result":[
+        {
+            "result":[
+                {
+                    "id":491168, 
+                    "coin_symbol":"USDT",
+                    "pair":"4ETH_USDT", 
+                    "order_side":1, 
+                    "order_type":2,
+                    "contract":3, 
+                    "order_from":1,
+                    "status":1, 
+                    "price":"136.0000", 
+                    "price_deal":"0.0000", 
+                    "deal_count":0, 
+                    "contract_deal":0, 
+                    "createdAt":"2019-02-20T02:01:46.000Z",
+                    "updatedAt":"2019-02-20T02:01:46.000Z"
+                },
+                {
+                    "id":2,
+                    "coin_symbol":"USDT",
+                    "pair":"4BTC_USDT",
+                    "order_side":1,
+                    "order_type":2,
+                    "contract":1,
+                    "order_from":1,
+                    "status":3,
+                    "price":"3622.0000",
+                    "price_deal":"3622.0000",
+                    "deal_count":1,
+                    "contract_deal":1,
+                    "createdAt":"2019-02-15T13:10:27.000Z",
+                    "updatedAt":"2019-02-15T13:10:45.000Z"
+                }
+            ],
+            "cmd":"query/orderPendingByIDs",
+            "index":13
+        }
+    ]
+}
+```
+
+### 查询个人成交记录
+POST https://api.bibox.com/v1/cquery
+
+请求参数
+
+| 参数名称        | 是否必须 | 类型   | 描述 | 默认值  | 取值范围 |
+| ----------- | ---- | ---- | ------------ | ---- | ---- | 
+| pair | true | String | 合约符号 |  | 4BTC_USDT,4ETH_USDT,... |
+| page | true | integer | 第几页 |  | 1,2,... |
+| size | true | integer | 多少条 |  | 1,2,... |
+| begin_time | false | integer | 开始时间 |  |  |
+| end_time | false | integer | 结束时间 |  |  |
+| type | false | integer | 成交类型 |  | 1开仓, 2平仓, 3爆仓, 4减仓 |
+
+POST请求方法：query/orderList
+
+返回结果说明
+```
+{
+    "result":[
+        {
+            "result":{
+                "count":101,
+                "page":1,
+                "items":[
+                    {
+                        "id":236343,
+                        "coin_symbol":"USDT", 
+                        "pair":"4BTC_USDT", // 合约符号
+                        "type":2, // 1开仓, 2平仓, 3爆仓, 4减仓
+                        "order_side":2, // 1开多，2开空
+                        "price_open":"3999.0000", // 委托价格
+                        "price":"3964.5800", // 开仓均价
+                        "price_deal":"3999.0000", // 成交价格
+                        "contract":2, // 合约张数
+                        "profit":"0.6884", // 盈亏
+                        "fee":"0.0000", // 手续费
+                        "createdAt":"2019-02-23T17:07:31.000Z"
+                    },
+                    ...
+                ]
+            },
+            "cmd":"query/orderList"
+        }
+    ]
+}
+
+```
+示例
+```
+// Request
+{
+    "cmd":"query/orderList",
+    "body":{
+        "pair":"4BTC_USDT",
+        "page":1,
+        "size":100,
+        "begin_time":1550971541000,
+        "end_time":1550977541000,
+        type: 2,
+    }
+}
+
+// Response
+{
+    "result":[
+        {
+            "result":{
+                "count":101,
+                "page":1,
+                "items":[
+                    {
+                        "id":236343,
+                        "coin_symbol":"USDT",
+                        "pair":"4BTC_USDT",
+                        "type":2,
+                        "order_side":2,
+                        "price_open":"3999.0000",
+                        "price":"3964.5800",
+                        "price_deal":"3999.0000",
+                        "contract":2,
+                        "profit":"0.6884",
+                        "fee":"0.0000",
+                        "createdAt":"2019-02-23T17:07:31.000Z"
+                    },
+                    ...
+                ]
+            },
+            "cmd":"query/orderList"
         }
     ]
 }
