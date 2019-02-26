@@ -16,7 +16,7 @@
   - [合约调整杠杆倍数](#%E5%90%88%E7%BA%A6%E8%B0%83%E6%95%B4%E6%9D%A0%E6%9D%86%E5%80%8D%E6%95%B0)
   - [主账户资金转入合约账户](#%E4%B8%BB%E8%B4%A6%E6%88%B7%E8%B5%84%E9%87%91%E8%BD%AC%E5%85%A5%E5%90%88%E7%BA%A6%E8%B4%A6%E6%88%B7)
   - [通过订单号查询未成交订单](#%E9%80%9A%E8%BF%87%E8%AE%A2%E5%8D%95%E5%8F%B7%E6%9F%A5%E8%AF%A2%E6%9C%AA%E6%88%90%E4%BA%A4%E8%AE%A2%E5%8D%95)
-
+  - [查询市场成交记录](#%E6%9F%A5%E8%AF%A2%E5%B8%82%E5%9C%BA%E6%88%90%E4%BA%A4%E8%AE%B0%E5%BD%95)
 
 ## 合约账户信息(需要apikey)
 ### 查询合约资产
@@ -816,7 +816,7 @@ POST请求方法：transfer/in
 ```
 
 ### 通过订单号查询未成交订单
-POST https://api.bibox.com/v1/ctrade
+POST https://api.bibox.com/v1/cquery
 
 请求参数
 
@@ -909,6 +909,81 @@ POST请求方法：query/orderPendingByIDs
                 }
             ],
             "cmd":"query/orderPendingByIDs",
+            "index":13
+        }
+    ]
+}
+```
+
+### 查询市场成交记录
+POST https://api.bibox.com/v1/cquery
+
+GET https://api.bibox.com/v1/cquery?cmd=deals&&pair=?&&size=?
+
+请求参数
+
+| 参数名称        | 是否必须 | 类型   | 描述 | 默认值  | 取值范围 |
+| ----------- | ---- | ---- | ------------ | ---- | ---- | 
+| pair | true | String | 合约符号 |  | 4BTC_USDT,4ETH_USDT,... |
+| size | true | integer | 返回数量 |  | 1,2,... |
+
+POST请求方法：query/orderPendingByIDs
+
+返回结果说明
+```
+{
+    "result":[
+        {
+            "result":[
+                {
+                    "pair":"4BTC_USDT", // 合约符号
+                    "order_side":1, // 1开多，2开空
+                    "contract":52, // 合约张数
+                    "price":"3601.1600", // 成交价格
+                    "createdAt":1550977541000 // 成交时间ms
+                },
+                ...
+            ],
+            "cmd":"deals/get",
+            "index":13
+        }
+    ]
+}
+```
+示例
+```
+// Request
+{
+    "cmd":"deals/get",
+    "body":{
+        "pair":"4BTC_USDT",
+        "size":10
+    },
+    "index":13
+}
+
+// Response
+{
+    "result":[
+        {
+            "result":[
+                {
+                    "pair":"4BTC_USDT",
+                    "order_side":1,
+                    "contract":52,
+                    "price":"3601.1600",
+                    "createdAt":1550977541000
+                },
+                {
+                    "pair":"4BTC_USDT",
+                    "order_side":1,
+                    "contract":26,
+                    "price":"3601.1600",
+                    "createdAt":1550977541000
+                },
+                ...
+            ],
+            "cmd":"deals/get",
             "index":13
         }
     ]
