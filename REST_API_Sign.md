@@ -1,7 +1,7 @@
 ## REST API 签名
 使用REST API进行交易、查询资产等操作，需要先申请apikey。
 
-限速策略：api请求 30次/5秒。
+限速策略：对于同一个apikey，api请求限速30次/5秒；对于同一个ip，当一次api请求cmd个数超过15个时，会限速1次/1秒，cmd个数不超过15个不做限速。
 
 ### 申请apikey
 * 登陆 https://www.bibox.com/

@@ -5,6 +5,8 @@
 
 - Bibox行情请求地址：wss://push.bibox.com/
 
+限速策略：为提高数据并发处理性能，一个Websocket连接允许最多20个channel订阅，如果您有大量订阅的需求，可以创建多个Websocket连接。
+
 ### 2. 数据压缩
 WebSocket API 返回的所有数据都进行了 GZIP 压缩，需要 client 在收到数据之后解压，推荐使用pako。（[【pako】](https://github.com/nodeca/pako) 是一个支持压缩和解压 GZIP 的库）
 
