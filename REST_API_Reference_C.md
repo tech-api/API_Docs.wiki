@@ -930,7 +930,7 @@ GET https://api.bibox.com/v1/cquery?cmd=deals&&pair=?&&size=?
 | pair | true | String | 合约符号 |  | 4BTC_USDT,4ETH_USDT,... |
 | size | true | integer | 返回数量 |  | 1,2,... |
 
-POST请求方法：query/orderPendingByIDs
+POST请求方法：deals/get
 
 返回结果说明
 ```
