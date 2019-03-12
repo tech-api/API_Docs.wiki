@@ -27,3 +27,5 @@ https://www.bibox.com
 
 ### WebSocket API
 * [API Reference](https://github.com/Biboxcom/API_Docs/wiki/WS_API_Reference_C)
+
+English Documents <a href='https://github.com/Biboxcom/API_Docs_en'>click here</a>
