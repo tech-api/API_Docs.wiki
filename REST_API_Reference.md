@@ -1376,6 +1376,7 @@ POST https://api.bibox.com/v1/orderpending
 | 参数名称        | 是否必须 | 类型   | 描述 | 默认值  | 取值范围 |
 | ----------- | ---- | ---- | ------------ | ---- | ---- |
 | id     | true  | integer |  委托单id   |       |      |
+| account_type     | true  | integer |  账户类型   |       |  0-币币账户        |
 
 
 POST请求方法：orderpending/order
