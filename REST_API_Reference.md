@@ -1,5 +1,6 @@
 > 重要：完整的请求格式请参考[API请求、返回格式说明](https://github.com/Biboxcom/API_Docs/wiki/REST_Request_Response)，以下描述API接口时只列出部分。
 
+
 **目录**
 
 - [币币交易](#%E5%B8%81%E5%B8%81%E4%BA%A4%E6%98%93)
@@ -604,7 +605,7 @@ POST请求方法：api/ticker
 ```
 
 ## 用户资产信息(需要apikey)
-### 普通账户资产
+### 币币账户资产
 POST https://api.bibox.com/v1/transfer
 
 请求参数
@@ -1193,7 +1194,7 @@ POST https://api.bibox.com/v1/orderpending
 | 参数名称        | 是否必须 | 类型   | 描述 | 默认值  | 取值范围 |
 | ----------- | ---- | ---- | ------------ | ---- | ---- |
 | pair     | false  | string |  交易对   |       |   BIX_BTC, ETH_BTC, ...       |
-| account_type     | false  | integer |  账户类型   |       |  0-普通账户        |
+| account_type     | true  | integer |  账户类型   |       |  0-普通账户        |
 | order_side     | false  | integer |  交易方向   |       |  1-买，2-卖        |
 | coin_symbol     | false  | string |  交易币种   |       |  BIX, EOS, ...        |
 | currency_symbol     | false  | string |  定价币种   |       |  BTC, USDT, ...        |
@@ -1282,7 +1283,7 @@ POST https://api.bibox.com/v1/orderpending
 | 参数名称        | 是否必须 | 类型   | 描述 | 默认值  | 取值范围 |
 | ----------- | ---- | ---- | ------------ | ---- | ---- |
 | pair     | false  | string |  交易对   |       |   BIX_BTC, ETH_BTC, ...       |
-| account_type     | false  | integer |  账户类型   |       |  0-普通账户        |
+| account_type     | true  | integer |  账户类型   |       |  0-普通账户        |
 | order_side     | false  | integer |  交易方向   |       |  1-买，2-卖        |
 | coin_symbol     | false  | string |  交易币种   |       |  BIX, EOS, ...        |
 | currency_symbol     | false  | string |  定价币种   |       |  BTC, USDT, ...        |
@@ -1443,7 +1444,7 @@ POST https://api.bibox.com/v1/orderpending
 | 参数名称        | 是否必须 | 类型   | 描述 | 默认值  | 取值范围 |
 | ----------- | ---- | ---- | ------------ | ---- | ---- |
 | pair     | false  | string |  交易对   |       |   BIX_BTC, ETH_BTC, ...       |
-| account_type     | false  | integer |  账户类型   |       |  0-普通账户        |
+| account_type     | true  | integer |  账户类型   |       |  0-普通账户        |
 | order_side     | false  | integer |  交易方向   |       |  1-买，2-卖        |
 | coin_symbol     | false  | string |  交易币种   |       |  BIX, EOS, ...        |
 | currency_symbol     | false  | string |  定价币种   |       |  BTC, USDT, ...        |
