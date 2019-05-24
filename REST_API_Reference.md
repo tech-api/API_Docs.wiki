@@ -1,6 +1,5 @@
 > 重要：完整的请求格式请参考[API请求、返回格式说明](https://github.com/Biboxcom/API_Docs/wiki/REST_Request_Response)，以下描述API接口时只列出部分。
 
-
 **目录**
 
 - [币币交易](#%E5%B8%81%E5%B8%81%E4%BA%A4%E6%98%93)
@@ -15,7 +14,7 @@
     - [查询市场ticker](#%E6%9F%A5%E8%AF%A2%E5%B8%82%E5%9C%BAticker)
     - [下单限制信息](#%E4%B8%8B%E5%8D%95%E9%99%90%E5%88%B6%E4%BF%A1%E6%81%AF)
   - [用户资产信息(需要apikey)](#%E7%94%A8%E6%88%B7%E8%B5%84%E4%BA%A7%E4%BF%A1%E6%81%AF%E9%9C%80%E8%A6%81apikey)
-    - [普通账户资产](#%E6%99%AE%E9%80%9A%E8%B4%A6%E6%88%B7%E8%B5%84%E4%BA%A7)
+    - [币币账户资产](#%E5%B8%81%E5%B8%81%E8%B4%A6%E6%88%B7%E8%B5%84%E4%BA%A7)
     - [充值](#%E5%85%85%E5%80%BC)
     - [提现](#%E6%8F%90%E7%8E%B0)
     - [查询充值记录](#%E6%9F%A5%E8%AF%A2%E5%85%85%E5%80%BC%E8%AE%B0%E5%BD%95)
@@ -43,7 +42,27 @@
     - [获取自己的借贷信息](#%E8%8E%B7%E5%8F%96%E8%87%AA%E5%B7%B1%E7%9A%84%E5%80%9F%E8%B4%B7%E4%BF%A1%E6%81%AF)
     - [获取信用交易深度](#%E8%8E%B7%E5%8F%96%E4%BF%A1%E7%94%A8%E4%BA%A4%E6%98%93%E6%B7%B1%E5%BA%A6)
     - [获取信用账户资产](#%E8%8E%B7%E5%8F%96%E4%BF%A1%E7%94%A8%E8%B4%A6%E6%88%B7%E8%B5%84%E4%BA%A7)
-
+  - [交易(需要apikey)](#%E4%BA%A4%E6%98%93%E9%9C%80%E8%A6%81apikey-1)
+    - [下单](#%E4%B8%8B%E5%8D%95-1)
+    - [撤单](#%E6%92%A4%E5%8D%95-1)
+    - [当前委托](#%E5%BD%93%E5%89%8D%E5%A7%94%E6%89%98-1)
+    - [历史委托](#%E5%8E%86%E5%8F%B2%E5%A7%94%E6%89%98-1)
+    - [委托单详情](#%E5%A7%94%E6%89%98%E5%8D%95%E8%AF%A6%E6%83%85-1)
+    - [成交明细](#%E6%88%90%E4%BA%A4%E6%98%8E%E7%BB%86-1)
+- [资金划转](#%E8%B5%84%E9%87%91%E5%88%92%E8%BD%AC)
+  - [资产查询(需要apikey)](#%E8%B5%84%E4%BA%A7%E6%9F%A5%E8%AF%A2%E9%9C%80%E8%A6%81apikey)
+    - [钱包账户](#%E9%92%B1%E5%8C%85%E8%B4%A6%E6%88%B7)
+    - [币币账户资产](#%E5%B8%81%E5%B8%81%E8%B4%A6%E6%88%B7%E8%B5%84%E4%BA%A7-1)
+    - [合约账户资产](#%E5%90%88%E7%BA%A6%E8%B4%A6%E6%88%B7%E8%B5%84%E4%BA%A7)
+    - [信用账户资产](#%E4%BF%A1%E7%94%A8%E8%B4%A6%E6%88%B7%E8%B5%84%E4%BA%A7)
+    - [信用账户资产](#%E4%BF%A1%E7%94%A8%E8%B4%A6%E6%88%B7%E8%B5%84%E4%BA%A7-1)
+  - [钱包账户与币币账户互转(需要apikey)](#%E9%92%B1%E5%8C%85%E8%B4%A6%E6%88%B7%E4%B8%8E%E5%B8%81%E5%B8%81%E8%B4%A6%E6%88%B7%E4%BA%92%E8%BD%AC%E9%9C%80%E8%A6%81apikey)
+    - [钱包账户划转到币币账户](#%E9%92%B1%E5%8C%85%E8%B4%A6%E6%88%B7%E5%88%92%E8%BD%AC%E5%88%B0%E5%B8%81%E5%B8%81%E8%B4%A6%E6%88%B7)
+  - [钱包账户与信用账户互转(需要apikey)](#%E9%92%B1%E5%8C%85%E8%B4%A6%E6%88%B7%E4%B8%8E%E4%BF%A1%E7%94%A8%E8%B4%A6%E6%88%B7%E4%BA%92%E8%BD%AC%E9%9C%80%E8%A6%81apikey)
+    - [钱包账户划转到信用账户](#%E9%92%B1%E5%8C%85%E8%B4%A6%E6%88%B7%E5%88%92%E8%BD%AC%E5%88%B0%E4%BF%A1%E7%94%A8%E8%B4%A6%E6%88%B7)
+    - [信用户划转到钱包账户](#%E4%BF%A1%E7%94%A8%E6%88%B7%E5%88%92%E8%BD%AC%E5%88%B0%E9%92%B1%E5%8C%85%E8%B4%A6%E6%88%B7)
+  - [钱包账户与合约账户互转(需要apikey)](#%E9%92%B1%E5%8C%85%E8%B4%A6%E6%88%B7%E4%B8%8E%E5%90%88%E7%BA%A6%E8%B4%A6%E6%88%B7%E4%BA%92%E8%BD%AC%E9%9C%80%E8%A6%81apikey)
+    - [钱包账户划转到合约账户](#%E9%92%B1%E5%8C%85%E8%B4%A6%E6%88%B7%E5%88%92%E8%BD%AC%E5%88%B0%E5%90%88%E7%BA%A6%E8%B4%A6%E6%88%B7)
 
 # 币币交易
 ## 市场行情(不需要apikey)
@@ -614,7 +633,8 @@ POST https://api.bibox.com/v1/transfer
 | ----------- | ---- | ---- | ------------ | ---- | ---- |
 | select     | false  | integer |  是否查询资产明细   |       | 不传-各币种总资产合计，1-请求所有币种资产明细 |
 
-POST请求方法：transfer/assets
+POST请求方法 transfer/assets
+
 
 返回结果说明
 ```
@@ -1106,7 +1126,7 @@ POST https://api.bibox.com/v1/orderpending
 | 参数名称        | 是否必须 | 类型   | 描述 | 默认值  | 取值范围 |
 | ----------- | ---- | ---- | ------------ | ---- | ---- |
 | pair     | true  | string |  交易对   |       |   BIX_BTC, ETH_BTC, ...       |
-| account_type     | true  | integer |  账户类型   |       |  0-普通账户        |
+| account_type     | true  | integer |  账户类型   |       |  0-币币账户        |
 | order_type     | true  | integer |  交易类型   |       |  2-限价单        |
 | order_side     | true  | integer |  交易方向   |       |  1-买，2-卖        |
 | price     | true  | double |  委托价格   |       | 最小值 0.00000001         |
@@ -1131,7 +1151,7 @@ POST请求方法：orderpending/trade
     "index": 12345,                  //随机数，批量时唯一标识某个cmd
     "body": {
         "pair": "BIX_BTC",           //交易对, BIX_BTC, BIX_ETH, ...
-        "account_type": 0,           //账户类型，0-普通账户
+        "account_type": 0,           //账户类型，0-币币账户
         "order_type": 2,             //交易类型，2-限价单
         "order_side": 1,             //交易方向，1-买，2-卖
         "price": 0.00032,            //委托价格
@@ -1194,7 +1214,7 @@ POST https://api.bibox.com/v1/orderpending
 | 参数名称        | 是否必须 | 类型   | 描述 | 默认值  | 取值范围 |
 | ----------- | ---- | ---- | ------------ | ---- | ---- |
 | pair     | false  | string |  交易对   |       |   BIX_BTC, ETH_BTC, ...       |
-| account_type     | true  | integer |  账户类型   |       |  0-普通账户        |
+| account_type     | true  | integer |  账户类型   |       |  0-币币账户        |
 | order_side     | false  | integer |  交易方向   |       |  1-买，2-卖        |
 | coin_symbol     | false  | string |  交易币种   |       |  BIX, EOS, ...        |
 | currency_symbol     | false  | string |  定价币种   |       |  BTC, USDT, ...        |
@@ -1214,7 +1234,7 @@ POST请求方法：orderpending/orderPendingList
             {
                 "id":159,
                 "createdAt": 1512756997000,
-                "account_type":0,                       //账户类型 0-普通账户
+                "account_type":0,                       //账户类型 0-币币账户
                 "coin_symbol":"LTC",                    //交易币种
                 "currency_symbol":"BTC",                //定价币种
                 "order_side":2,                         //交易方向，1-买，2-卖
@@ -1225,7 +1245,7 @@ POST请求方法：orderpending/orderPendingList
                 "deal_amount":"0.00000000",             //已成交数量
                 "deal_percent":"0.00%",                 //成交百分比
                 "unexecuted":"0.00000000",              //未成交数量
-                "status":1                              //状态，1-待成交，2-部分成交，3-完全成交，4-部分撤销，5-完全撤销，6-待撤销
+                "status":1                              //状态，-1 失败 0或1-待成交，2-部分成交，3-完全成交，4-部分撤销，5-完全撤销，6-待撤销
             }
         ]
     },
@@ -1256,7 +1276,7 @@ POST请求方法：orderpending/orderPendingList
             {
                 "id":159,
                 "createdAt": 1512756997000,
-                "account_type":0,                       //账户类型 0-普通账户
+                "account_type":0,                       //账户类型 0-币币账户
                 "coin_symbol":"LTC",                    //交易币种
                 "currency_symbol":"BTC",                //定价币种
                 "order_side":2,                         //交易方向，1-买，2-卖
@@ -1267,7 +1287,7 @@ POST请求方法：orderpending/orderPendingList
                 "deal_amount":"0.00000000",             //已成交数量
                 "deal_percent":"0.00%",                 //成交百分比
                 "unexecuted":"0.00000000",              //未成交数量
-                "status":1                              //状态，1-待成交，2-部分成交，3-完全成交，4-部分撤销，5-完全撤销，6-待撤销
+                "status":1                              //状态，-1 失败 0或1-待成交, 2-部分成交，3-完全成交，4-部分撤销，5-完全撤销，6-待撤销
             }
         ]
     },
@@ -1283,7 +1303,7 @@ POST https://api.bibox.com/v1/orderpending
 | 参数名称        | 是否必须 | 类型   | 描述 | 默认值  | 取值范围 |
 | ----------- | ---- | ---- | ------------ | ---- | ---- |
 | pair     | false  | string |  交易对   |       |   BIX_BTC, ETH_BTC, ...       |
-| account_type     | true  | integer |  账户类型   |       |  0-普通账户        |
+| account_type     | true  | integer |  账户类型   |       |  0-币币账户        |
 | order_side     | false  | integer |  交易方向   |       |  1-买，2-卖        |
 | coin_symbol     | false  | string |  交易币种   |       |  BIX, EOS, ...        |
 | currency_symbol     | false  | string |  定价币种   |       |  BTC, USDT, ...        |
@@ -1304,7 +1324,7 @@ POST请求方法：orderpending/pendingHistoryList
             {
                 "id":159,
                 "createdAt": 1512756997000,
-                "account_type":0,                       //账户类型 0-普通账户
+                "account_type":0,                       //账户类型 0-币币账户
                 "coin_symbol":"LTC",                    //交易币种
                 "currency_symbol":"BTC",                //定价币种
                 "order_side":2,                         //交易方向，1-买，2-卖
@@ -1316,7 +1336,7 @@ POST请求方法：orderpending/pendingHistoryList
                 "deal_amount":"1.00000000",             //已成交数量
                 "deal_money":"0.00900000",              //已成交金额
                 "deal_percent":"100%",                  //成交百分比
-                "status":3                              //状态，1-待成交，2-部分成交，3-完全成交，4-部分撤销，5-完全撤销，6-待撤销
+                "status":3                              //状态，-1 失败 0或1-待成交,，2-部分成交，3-完全成交，4-部分撤销，5-完全撤销，6-待撤销
             }
         ]
     },
@@ -1347,7 +1367,7 @@ POST请求方法：orderpending/pendingHistoryList
             {
                 "id":159,
                 "createdAt": 1512756997000,
-                "account_type":0,                       //账户类型 0-普通账户
+                "account_type":0,                       //账户类型 0-币币账户
                 "coin_symbol":"LTC",                    //交易币种
                 "currency_symbol":"BTC",                //定价币种
                 "order_side":2,                         //交易方向，1-买，2-卖
@@ -1359,7 +1379,7 @@ POST请求方法：orderpending/pendingHistoryList
                 "deal_amount":"1.00000000",             //已成交数量
                 "deal_money":"0.00900000",              //已成交金额
                 "deal_percent":"100%",                  //成交百分比
-                "status":3                              //状态，1-待成交，2-部分成交，3-完全成交，4-部分撤销，5-完全撤销，6-待撤销
+                "status":3                              //状态，-1 失败 0或1-待成交,2-部分成交，3-完全成交，4-部分撤销，5-完全撤销，6-待撤销
             }
         ]
     },
@@ -1387,7 +1407,7 @@ POST请求方法：orderpending/order
     "result":{
         "id":159,
          "createdAt": 1512756997000,
-         "account_type":0,                       //账户类型 0-普通账户
+         "account_type":0,                       //账户类型 0-币币账户
          "pair":"LTC_BTC",                       //交易对
          "coin_symbol":"LTC",                    //交易币种
          "currency_symbol":"BTC",                //定价币种
@@ -1399,7 +1419,7 @@ POST请求方法：orderpending/order
          "deal_amount":"0.00000000",             //已成交数量
          "deal_percent":"0.00%",                 //成交百分比
          "unexecuted":"0.00000000",              //未成交数量
-         "status":1                              //状态，1-待成交，2-部分成交，3-完全成交，4-部分撤销，5-完全撤销，6-待撤销
+         "status":1                              //状态，-1 失败 0或1-待成交, 2-部分成交，3-完全成交，4-部分撤销，5-完全撤销，6-待撤销
     },
     "cmd":"orderpending/order"
 }
@@ -1419,7 +1439,7 @@ POST请求方法：orderpending/order
     "result":{
         "id":159,
          "createdAt": 1512756997000,
-         "account_type":0,                       //账户类型 0-普通账户
+         "account_type":0,                       //账户类型 0-币币账户
          "pair":"LTC_BTC",                       //交易对
          "coin_symbol":"LTC",                    //交易币种
          "currency_symbol":"BTC",                //定价币种
@@ -1431,7 +1451,7 @@ POST请求方法：orderpending/order
          "deal_amount":"0.00000000",             //已成交数量
          "deal_percent":"0.00%",                 //成交百分比
          "unexecuted":"0.00000000",              //未成交数量
-         "status":1                              //状态，1-待成交，2-部分成交，3-完全成交，4-部分撤销，5-完全撤销，6-待撤销
+         "status":1                              //状态，-1 失败 0或1-待成交, 2-部分成交，3-完全成交，4-部分撤销，5-完全撤销，6-待撤销
     },
     "cmd":"orderpending/order"
 }
@@ -1445,7 +1465,7 @@ POST https://api.bibox.com/v1/orderpending
 | 参数名称        | 是否必须 | 类型   | 描述 | 默认值  | 取值范围 |
 | ----------- | ---- | ---- | ------------ | ---- | ---- |
 | pair     | false  | string |  交易对   |       |   BIX_BTC, ETH_BTC, ...       |
-| account_type     | true  | integer |  账户类型   |       |  0-普通账户        |
+| account_type     | true  | integer |  账户类型   |       |  0-币币账户        |
 | order_side     | false  | integer |  交易方向   |       |  1-买，2-卖        |
 | coin_symbol     | false  | string |  交易币种   |       |  BIX, EOS, ...        |
 | currency_symbol     | false  | string |  定价币种   |       |  BTC, USDT, ...        |
@@ -1465,7 +1485,7 @@ POST请求方法：orderpending/orderHistoryList
             {
                 "id":228,
                 "createdAt": 1512756997000,
-                "account_type":0,                           //账户类型 0-普通账户
+                "account_type":0,                           //账户类型 0-币币账户
                 "coin_symbol":"LTC",                        //交易币种
                 "currency_symbol":"BTC",                    //定价币种
                 "order_side":2,                             //交易方向，1-买，2-卖
@@ -1504,7 +1524,7 @@ POST请求方法：orderpending/orderHistoryList
             {
                 "id":228,
                 "createdAt": 1512756997000,
-                "account_type":0,                           //账户类型 0-普通账户
+                "account_type":0,                           //账户类型 0-币币账户
                 "coin_symbol":"LTC",                        //交易币种
                 "currency_symbol":"BTC",                    //定价币种
                 "order_side":2,                             //交易方向，1-买，2-卖
@@ -2067,3 +2087,776 @@ POST请求方法：transferAssets/borrowAssets
 }
 
 ```
+
+
+## 交易(需要apikey)
+### 下单
+POST https://api.bibox.com/v1/credit
+
+
+请求参数
+
+| 参数名称        | 是否必须 | 类型   | 描述 | 默认值  | 取值范围 |
+| ----------- | ---- | ---- | ------------ | ---- | ---- |
+| pair     | true  | string |  交易对   |       |   BTC_USDT, ETH_USDT,       |
+| account_type     | true  | integer |  账户类型   |       |  1-信用账户        |
+| order_type     | true  | integer |  交易类型   |       |  2-限价单        |
+| order_side     | true  | integer |  交易方向   |       |  1-买，2-卖        |
+| price     | true  | double |  委托价格   |       | 最小值 0.00000001         |
+| amount     | true  | double |  委托数量   |       | 最小值 0.0001         |
+
+POST请求方法：trade/trade
+
+返回结果说明
+```
+{
+    "id":"4631142976192513",                // 订单ID
+    "createdAt": 1512756997000,
+    "account_type":0,                       //账户类型 1-信用账户
+    "coin_symbol":"LTC",                    //交易币种
+    "currency_symbol":"BTC",                //定价币种
+    "order_side":2,                         //交易方向，1-买，2-卖
+    "order_type":2,                         //订单类型，2-限价单
+    "price":"0.00900000",                   //委托价格，市价单是0
+    "amount":"1.00000000",                  //委托数量，市价买单是0
+    "money":"0.00900000",                   //委托金额，市价卖单是0
+    "deal_amount":"0.00000000",             //已成交数量
+    "deal_percent":"0.00%",                 //成交百分比
+    "unexecuted":"0.00000000",              //未成交数量
+    "status":1                              //状态，-1 失败 0或1-待成交, 2-部分成交，3-完全成交，4-部分撤销，5-完全撤销，6-待撤销
+}
+```
+示例
+```
+// Request
+[
+    {
+        "cmd":"trade/trade",
+        "body":{
+            "account_type":1,           //账户类型, 1-信用账户
+            "pair":"EOS_USDT",          //交易对, EOS_USDT,BTC_USDT,..
+            "order_type":2,             //交易类型, 2-限价单
+            "order_side":1,             //交易方向，1-买，2卖
+            "price":"4.8099",           //委托价格
+            "amount":"1.0395",          //委托数量
+        }
+    }
+]
+
+// Response
+{
+    
+    "id":"4631142976192513",         //订单号
+    "account_type":1,                //账户类型, 1-信用账户
+    "pair":"EOS_USDT",               //交易对, EOS_USDT,BTC_USDT,..
+    "order_side":1,                  //交易方向，1-买，2卖
+    "order_type":2,                  //交易类型, 2-限价单
+    "price":4.8099,                  //委托价格
+    "amount":1.0395,                 //委托数量
+    "money":4.99989105,              //委托金额
+    "status":1,                      // 0,1- 待成交，2-部分成交，3-完全成交，4-部分撤销，5-完全撤销，6-待撤销
+    "updatedAt":1558601946687,
+    "createdAt":1558601946687
+}
+```
+
+
+
+### 撤单
+POST https://api.bibox.com/v1/credit
+
+请求参数
+
+| 参数名称        | 是否必须 | 类型   | 描述 | 默认值  | 取值范围 |
+| ----------- | ---- | ---- | ------------ | ---- | ---- |
+| orders_id     | true  | string |  委托单id   |       |   |
+
+POST请求方法：trade/cancel
+
+返回结果说明
+```
+{
+    "result":"撤销中",
+    "index": 12345,   //用户自定义随机数
+    "cmd":"trade/cancel"
+}
+```
+示例
+```
+// Request
+{
+    "cmd": "trade/cancel",
+    "body": {
+        "orders_id": "4631142976192513"               //委托单id
+    }
+}
+
+// Response
+{
+    "result":"ok",
+    "cmd":"trade/cancel"
+}
+```
+
+
+### 当前委托
+POST https://api.bibox.com/v1/orderpending
+
+请求参数
+
+| 参数名称        | 是否必须 | 类型   | 描述 | 默认值  | 取值范围 |
+| ----------- | ---- | ---- | ------------ | ---- | ---- |
+| pair     | false  | string |  交易对   |       |   BIX_BTC, ETH_BTC, ...       |
+| account_type     | true  | integer |  账户类型   |       |  1-信用账户        |
+| order_side     | false  | integer |  交易方向   |       |  1-买，2-卖        |
+| coin_symbol     | false  | string |  交易币种   |       |  BIX, EOS, ...        |
+| currency_symbol     | false  | string |  定价币种   |       |  BTC, USDT, ...        |
+| page     | true  | integer |  第几页   |       |  从1开始    |
+| size     | true  | integer |  每页数量   |       |  1-50    |
+
+
+POST请求方法：orderpending/orderPendingList
+
+返回结果说明
+```
+{
+    "result":{
+        "count":1,
+        "page":1,
+        "items":[
+            {
+                "id":"4631142976192513",
+                "createdAt": 1512756997000,
+                "account_type":1,                       //账户类型 1-信用账户
+                "coin_symbol":"EOS",                    //交易币种
+                "currency_symbol":"USDT",               //定价币种
+                "order_side":2,                         //交易方向，1-买，2-卖
+                "order_type":2,                         //订单类型，2-限价单
+                "price":"0.00900000",                   //委托价格，市价单是0
+                "amount":"1.00000000",                  //委托数量，市价买单是0
+                "money":"0.00900000",                   //委托金额，市价卖单是0
+                "deal_amount":"0.00000000",             //已成交数量
+                "deal_percent":"0.00%",                 //成交百分比
+                "unexecuted":"0.00000000",              //未成交数量
+                "status":1                              //状态，1-待成交，2-部分成交，3-完全成交，4-部分撤销，5-完全撤销，6-待撤销
+            }
+        ]
+    },
+    "cmd":"orderpending/orderPendingList"
+}
+```
+示例
+```
+// Request
+{
+    "cmd": "orderpending/orderPendingList",
+    "body": {
+        "account_type": 1,
+        "order_side": 2,
+        "page": 1,
+        "size": 10,
+        "coin_symbol": "EOS",
+        "currency_symbol": "USDT"
+    }
+}
+
+// Response
+{
+    "result":{
+        "count":1,
+        "page":1,
+        "items":[
+            {
+                "id":"4631142976192513",
+                "createdAt": 1512756997000,
+                "account_type":1,                       //账户类型 1-信用账户
+                "coin_symbol":"EOS",                    //交易币种
+                "currency_symbol":"USDT",               //定价币种
+                "order_side":2,                         //交易方向，1-买，2-卖
+                "order_type":2,                         //订单类型，2-限价单
+                "price":"0.00900000",                   //委托价格，市价单是0
+                "amount":"1.00000000",                  //委托数量，市价买单是0
+                "money":"0.00900000",                   //委托金额，市价卖单是0
+                "deal_amount":"0.00000000",             //已成交数量
+                "deal_percent":"0.00%",                 //成交百分比
+                "unexecuted":"0.00000000",              //未成交数量
+                "status":1                              //状态，1-待成交，2-部分成交，3-完全成交，4-部分撤销，5-完全撤销，6-待撤销
+            }
+        ]
+    },
+    "cmd":"orderpending/orderPendingList"
+}
+```
+
+### 历史委托
+POST https://api.bibox.com/v1/orderpending
+
+请求参数
+
+| 参数名称        | 是否必须 | 类型   | 描述 | 默认值  | 取值范围 |
+| ----------- | ---- | ---- | ------------ | ---- | ---- |
+| pair     | false  | string |  交易对   |       |   BIX_BTC, ETH_BTC, ...       |
+| account_type     | true  | integer |  账户类型   |       |  1-信用账户        |
+| order_side     | false  | integer |  交易方向   |       |  1-买，2-卖        |
+| coin_symbol     | false  | string |  交易币种   |       |  EOS, ...        |
+| currency_symbol     | false  | string |  定价币种   |       | USDT, ...        |
+| hide_cancel     | false  | integer |  隐藏已撤销订单   |       |  0-不隐藏，1-隐藏    |
+| page     | true  | integer |  第几页   |       |  从1开始    |
+| size     | true  | integer |  每页数量   |       |  1-50    |
+
+
+POST请求方法：orderpending/pendingHistoryList
+
+返回结果说明
+```
+{
+    "result":{
+        "count":1,
+        "page":1,
+        "items":[
+            {
+                "id":"4631142976192513",
+                "createdAt": 1512756997000,
+                "account_type":1,                       //账户类型 1-信用账户
+                "coin_symbol":"EOS",                    //交易币种
+                "currency_symbol":"USDT",               //定价币种
+                "order_side":2,                         //交易方向，1-买，2-卖
+                "order_type":2,                         //订单类型，2-限价单
+                "price":"0.00900000",                   //委托价格，市价单是0
+                "amount":"1.00000000",                  //委托数量，市价买单是0
+                "money":"0.00900000",                   //委托金额，市价卖单是0
+                "deal_price":"0.00900000",              //成交均价
+                "deal_amount":"1.00000000",             //已成交数量
+                "deal_money":"0.00900000",              //已成交金额
+                "deal_percent":"100%",                  //成交百分比
+                "status":3                              //状态，1-待成交，2-部分成交，3-完全成交，4-部分撤销，5-完全撤销，6-待撤销
+            }
+        ]
+    },
+    "cmd":"orderpending/pendingHistoryList"
+}
+```
+示例
+```
+// Request
+{
+    "cmd": "orderpending/pendingHistoryList",
+    "body": {
+        "account_type": 1,
+        "order_side": 2,
+        "page": 1,
+        "size": 10,
+        "coin_symbol": "EOS",
+        "currency_symbol": "USDT"
+    }
+}
+
+// Response
+{
+    "result":{
+        "count":1,
+        "page":1,
+        "items":[
+            {
+                "id":"4631142976192513",
+                "createdAt": 1512756997000,
+                "account_type":1,                       //账户类型 1-信用账户
+                "coin_symbol":"EOS",                    //交易币种
+                "currency_symbol":"USDT",               //定价币种
+                "order_side":2,                         //交易方向，1-买，2-卖
+                "order_type":2,                         //订单类型，2-限价单
+                "price":"0.00900000",                   //委托价格，市价单是0
+                "amount":"1.00000000",                  //委托数量，市价买单是0
+                "money":"0.00900000",                   //委托金额，市价卖单是0
+                "deal_price":"0.00900000",              //成交均价
+                "deal_amount":"1.00000000",             //已成交数量
+                "deal_money":"0.00900000",              //已成交金额
+                "deal_percent":"100%",                  //成交百分比
+                "status":3                              //状态，-1 失败 0或1-待成交, 2-部分成交，3-完全成交，4-部分撤销，5-完全撤销，6-待撤销
+            }
+        ]
+    },
+    "cmd":"orderpending/pendingHistoryList"
+}
+```
+
+
+### 委托单详情
+POST https://api.bibox.com/v1/orderpending
+
+请求参数
+
+| 参数名称        | 是否必须 | 类型   | 描述 | 默认值  | 取值范围 |
+| ----------- | ---- | ---- | ------------ | ---- | ---- |
+| id     | true  | string |  委托单id   |       |      |
+| account_type     | true  | integer |  账户类型   |       |  1-信用账户        |
+
+
+POST请求方法：orderpending/order
+
+返回结果说明
+```
+{
+    "result":{
+        "id":"4631142976192513",
+         "createdAt": 1512756997000,
+         "account_type":1,                       //账户类型 1-信用账户
+         "pair":"EOS_USDT",                      //交易对
+         "coin_symbol":"EOS",                    //交易币种
+         "currency_symbol":"USDT",               //定价币种
+         "order_side":2,                         //交易方向，1-买，2-卖
+         "order_type":2,                         //订单类型，2-限价单
+         "price":"0.00900000",                   //委托价格，市价单是0
+         "amount":"1.00000000",                  //委托数量，市价买单是0
+         "money":"0.00900000",                   //委托金额，市价卖单是0
+         "deal_amount":"0.00000000",             //已成交数量
+         "deal_percent":"0.00%",                 //成交百分比
+         "unexecuted":"0.00000000",              //未成交数量
+         "status":1                              //状态，-1 失败 0或1-待成交, 2-部分成交，3-完全成交，4-部分撤销，5-完全撤销，6-待撤销
+    },
+    "cmd":"orderpending/order"
+}
+```
+示例
+```
+// Request
+{
+    "cmd": "orderpending/order",
+    "body": {
+        "id": "4631142976192513"
+    }
+}
+
+// Response
+{
+    "result":{
+        "id":"4631142976192513",
+         "createdAt": 1512756997000,
+         "account_type":1,                        //账户类型 1-信用账户
+         "pair":"EOS_USDT",                       //交易对
+         "coin_symbol":"EOS",                     //交易币种
+         "currency_symbol":"USDT",                //定价币种
+         "order_side":2,                          //交易方向，1-买，2-卖
+         "order_type":2,                          //订单类型，2-限价单
+         "price":"4",                             //委托价格，市价单是0
+         "amount":"1",                            //委托数量，市价买单是0
+         "money":"4",                             //委托金额，市价卖单是0
+         "deal_amount":"0.00000000",              //已成交数量
+         "unexecuted":"0.00000000",               //未成交数量
+         "status":1                               //状态，-1 失败 0或1-待成交, 2-部分成交，3-完全成交，4-部分撤销，5-完全撤销，6-待撤销
+    },
+    "cmd":"orderpending/order"
+}
+```
+
+### 成交明细
+POST https://api.bibox.com/v1/orderpending
+
+请求参数
+
+| 参数名称        | 是否必须 | 类型   | 描述 | 默认值  | 取值范围 |
+| ----------- | ---- | ---- | ------------ | ---- | ---- |
+| pair     | false  | string |  交易对   |       |   EOS_USDT, BTC_USDT, ...       |
+| account_type     | true  | integer |  账户类型   |       |  1-信用账户        |
+| order_side     | false  | integer |  交易方向   |       |  1-买，2-卖        |
+| coin_symbol     | false  | string |  交易币种   |       |  EOS, ...        |
+| currency_symbol     | false  | string |  定价币种   |       |  USDT        |
+| page     | true  | integer |  第几页   |       |  从1开始    |
+| size     | true  | integer |  每页数量   |       |  1-50    |
+
+
+POST请求方法：orderpending/orderHistoryList
+
+返回结果说明
+```
+{
+    "result":{
+        "count":1,
+        "page":1,               //当前第几页
+        "items":[               //记录明细
+            {
+                "id":"4631142976192513",
+                "createdAt": 1512756997000,
+                "account_type":1,                           //账户类型 1-信用账户
+                "coin_symbol":"EOS",                        //交易币种
+                "currency_symbol":"USDT",                   //定价币种
+                "order_side":2,                             //交易方向，1-买，2-卖
+                "order_type":2,                             //订单类型，2-限价单
+                "price":"4",                                //成交价格
+                "amount":"1.00000000",                      //成交量
+                "money": "4",                               //成交额，单位是定价币种
+                "fee":0                                     //手续费
+            }
+        ]
+    },
+    "cmd":"orderpending/orderHistoryList"
+}
+```
+示例
+```
+// Request
+{
+    "cmd": "orderpending/orderHistoryList",
+    "body": {
+        "account_type": 1,
+        "order_side": 2,
+        "page": 1,
+        "size": 10,
+        "coin_symbol": "EOS",
+        "currency_symbol": "USDT"
+    }
+}
+
+// Response
+{
+    "result":{
+        "count":1,
+        "page":1,               //当前第几页
+        "items":[               //记录明细
+            {
+                "id":"4631142976192513",
+                "createdAt": 1512756997000,
+                "account_type":1,                   //账户类型 1-信用账户
+                "coin_symbol":"EOS",                //交易币种
+                "currency_symbol":"USDT",           //定价币种
+                "order_side":2,                     //交易方向，1-买，2-卖
+                "order_type":2,                     //订单类型，2-限价单
+                "price":"4",                        //成交价格
+                "amount":"1",                       //成交量
+                "money":"4",                        //成交额，单位是定价币种
+                "fee":0                             //手续费
+            }
+        ]
+    },
+    "cmd":"orderpending/orderHistoryList"
+}
+```
+
+
+# 资金划转
+## 资产查询(需要apikey)
+### 钱包账户
+* POST https://api.bibox.com/v2/transfer
+
+请求参数
+
+| 参数名称        | 是否必须 | 类型   | 描述 | 默认值  | 取值范围 |
+| ----------- | ---- | ---- | ------------ | ---- | ---- |
+| select     | false  | integer |  是否查询资产明细   |       | 不传-各币种总资产合计，1-请求所有币种资产明细 |
+
+POST请求方法：transfer/mainAssets
+
+返回结果说明
+```
+{
+    "result":[
+        {
+            "result":{
+                "total_btc":"0.00034073",                    //总资产折合当前BTC价值
+                "total_cny":"18.44",                         //总资产折合当前RMB价值
+                "total_usd":"2.66",                          //总资产折合当前USD价值
+                "assets_list":[                              //资产明细列表
+                    {
+                        "coin_symbol":"BIX",                 //币种
+                        "BTCValue":"0.00000000",             //折合BTC价值
+                        "CNYValue":"0.00",                   //折合CNY价值
+                        "USDValue":"0.00",                   //折合USD价值
+                        "balance":"0.00005540",              //可用金额
+                        "freeze":"0.00000000"                //冻结金额
+                    },
+                    ...
+                ]
+            },
+            "cmd":"transfer/mainAssets"
+        }
+    ]
+}
+```
+
+示例
+```
+// Request
+{
+    "cmd":"transfer/mainAssets",
+    "body":{
+        "select":1
+    }
+}
+// Response 成功
+{
+    "result":[
+        {
+            "result":{
+                "total_btc":"0.00034073",                    //总资产折合当前BTC价值
+                "total_cny":"18.44",                         //总资产折合当前RMB价值
+                "total_usd":"2.66",                          //总资产折合当前USD价值
+                "assets_list":[                              //资产明细列表
+                    {
+                        "coin_symbol":"BIX",                 //币种
+                        "BTCValue":"0.00000000",             //折合BTC价值
+                        "CNYValue":"0.00",                   //折合CNY价值
+                        "USDValue":"0.00",                   //折合USD价值
+                        "balance":"0.00005540",              //可用金额
+                        "freeze":"0.00000000"                //冻结金额
+                    },
+                    ...
+                ]
+            },
+            "cmd":"transfer/mainAssets"
+        }
+    ]
+}
+```
+
+### [币币账户资产](###币币账户资产)
+
+### [合约账户资产]()
+
+### 信用账户资产
+* POST https://api.bibox.com/v2/transfer
+
+请求参数
+
+| 参数名称        | 是否必须 | 类型   | 描述 | 默认值  | 取值范围 |
+| ----------- | ---- | ---- | ------------ | ---- | ---- |
+| select     | false  | integer |  是否查询资产明细   |       | 不传-各币种总资产合计，1-请求所有币种资产明细 |
+
+POST请求方法：transfer/creditAssets
+
+返回结果说明
+```
+{
+    "result":[
+        {
+            "result":{
+                "total_btc":"0.00063800",          //总资产折合当前BTC价值
+                "total_cny":"34.55",               //总资产折合当前RMB价值
+                "total_usd":"5.00",                //总资产折合当前USD价值
+                "assets_list":[
+                    {
+                        "balance":"0.00000000",    //可用余额
+                        "freeze":"0.00000000",     //冻结资产
+                        "BTCValue":"0.00000000",   //BTC估值
+                        "CNYValue":"0.00",         //RMB估值
+                        "USDValue":"0.00",         //USD估值
+                        "pair":"EOS_USDT",         //交易对
+                        "coin_symbol":"EOS"        //币种
+                    },
+                    {
+                        "coin_symbol":"USDT",
+                        "pair":"EOS_USDT",
+                        "BTCValue":"0.00063800",
+                        "CNYValue":"34.55",
+                        "USDValue":"5.00",
+                        "balance":"5.00000000",
+                        "freeze":"0.00000000"
+                    }
+                ]
+            },
+            "cmd":"transfer/creditAssets"
+        }
+    ]
+}
+```
+
+示例
+```
+// Request
+{
+    "cmd":"transfer/creditAssets",
+    "body":{
+
+    }
+}
+// Response 成功
+{
+    "result":[
+        {
+            "result":{
+                "total_btc":"0.00063800",          //总资产折合当前BTC价值
+                "total_cny":"34.55",               //总资产折合当前RMB价值
+                "total_usd":"5.00",                //总资产折合当前USD价值
+                "assets_list":[
+                    {
+                        "balance":"0.00000000",    //可用余额
+                        "freeze":"0.00000000",     //冻结资产
+                        "BTCValue":"0.00000000",   //BTC估值
+                        "CNYValue":"0.00",         //RMB估值
+                        "USDValue":"0.00",         //USD估值
+                        "pair":"EOS_USDT",         //交易对
+                        "coin_symbol":"EOS"        //币种
+                    },
+                    {
+                        "coin_symbol":"USDT",
+                        "pair":"EOS_USDT",
+                        "BTCValue":"0.00063800",
+                        "CNYValue":"34.55",
+                        "USDValue":"5.00",
+                        "balance":"5.00000000",
+                        "freeze":"0.00000000"
+                    },
+                    ...
+                ]
+            },
+            "cmd":"transfer/creditAssets"
+        }
+    ]
+}
+```
+### [信用账户资产](https://github.com/Biboxcom/API_Docs/wiki/REST_API_Reference_C#%E6%9F%A5%E8%AF%A2%E5%90%88%E7%BA%A6%E8%B5%84%E4%BA%A7)
+
+
+## 钱包账户与币币账户互转(需要apikey)
+### 钱包账户划转到币币账户
+* POST https://api.bibox.com/v2/assets/transfer/spot
+
+请求参数
+
+| 参数名称        | 是否必须 | 类型   | 描述 | 默认值  | 取值范围 |
+| ----------- | ---- | ---- | ------------ | ---- | ---- |
+| symbol | true | string | 交易对 | ---- | EOS,BTC... |
+| amount | true | double | 转账金额 | ---- | > 0 |
+| type | true | integer | 转账类型 | ---- | 0钱包转币币; 1币币转钱包 |
+
+返回结果说明
+```
+{
+    "result":{
+        "id":"39030177501581312",
+        "state":0                       // 成功
+    }
+}
+```
+
+示例
+```
+// Request
+param: {
+    "symbol":"EOS",
+    "amount":0.12912342,
+    "type":0
+}
+{
+    body: JSON.stringify(param),
+    apikey: yourApiKey,
+    sign:  'param签名'
+}
+
+// Response 成功
+{
+    "result":{
+        "id":"39030177501581312",
+        "state":0                       // 成功  0 成功, 其他失败
+    }
+}
+// Response 失败
+{
+    "error":{
+        "code":"2027",
+        "msg":"可用余额不足"
+    }
+}
+```
+
+
+## 钱包账户与信用账户互转(需要apikey)
+
+### 钱包账户划转到信用账户
+* POST https://api.bibox.com/v1/credit
+
+请求参数
+
+| 参数名称        | 是否必须 | 类型   | 描述 | 默认值  | 取值范围 |
+| ----------- | ---- | ---- | ------------ | ---- | ---- |
+| coin_symbol | true | string | 币种 | ---- | EOS,BTC... |
+| amount | true | double | 转账金额 | ---- | > 0 |
+| pair | true | string | 交易对 | ---- | EOS_USDT,BTC_USDT... |
+
+
+POST请求方法: transferAssets/base2credit
+返回结果说明
+```
+{
+    "result":[
+        {
+            "result":"操作成功",
+            "cmd":"transferAssets/base2credit"
+        }
+    ]
+}
+```
+
+示例
+```
+// Request
+{
+    "cmd":"transferAssets/base2credit",
+    "body":{
+        "coin_symbol":"USDT",
+        "amount":5,
+        "pair":"EOS_USDT"
+    }
+}
+
+// Response 成功
+{
+    "result":[
+        {
+            "result":"操作成功",
+            "cmd":"transferAssets/base2credit"
+        }
+    ]
+}
+```
+
+### 信用户划转到钱包账户
+* POST https://api.bibox365.com/v1/credit
+
+请求参数
+
+| 参数名称        | 是否必须 | 类型   | 描述 | 默认值  | 取值范围 |
+| ----------- | ---- | ---- | ------------ | ---- | ---- |
+| coin_symbol | true | string | 币种 | ---- | EOS,BTC... |
+| amount | true | double | 转账金额 | ---- | > 0 |
+| pair | true | string | 交易对 | ---- | EOS_USDT,BTC_USDT...信用交易对 |
+
+POST请求方法: transferAssets/credit2base
+返回结果说明
+```
+{
+    "result":[
+        {
+            "result":"操作成功",
+            "cmd":"transferAssets/credit2base"
+        }
+    ]
+}
+```
+
+示例
+```
+// Request
+{
+    "cmd":"transferAssets/credit2base",
+    "body":{
+        "coin_symbol":"USDT",
+        "amount":5,
+        "pair":"EOS_USDT"
+    }
+}
+
+// Response 成功
+{
+    "result":[
+        {
+            "result":"操作成功",
+            "cmd":"transferAssets/credit2base"
+        }
+    ]
+}
+```
+
+## 钱包账户与合约账户互转(需要apikey)
+
+### [钱包账户划转到合约账户](https://github.com/Biboxcom/API_Docs/wiki/REST_API_Reference_C#%E4%B8%BB%E8%B4%A6%E6%88%B7%E8%B5%84%E9%87%91%E8%BD%AC%E5%85%A5%E5%90%88%E7%BA%A6%E8%B4%A6%E6%88%B7)
+
