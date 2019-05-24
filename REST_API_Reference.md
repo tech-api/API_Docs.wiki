@@ -2608,9 +2608,9 @@ POST请求方法：transfer/mainAssets
 }
 ```
 
-### [币币账户资产](###币币账户资产)
+### [币币账户资产](#%E5%B8%81%E5%B8%81%E8%B4%A6%E6%88%B7%E8%B5%84%E4%BA%A7)
 
-### [合约账户资产]()
+### [合约账户资产](https://github.com/Biboxcom/API_Docs/wiki/REST_API_Reference_C#%E6%9F%A5%E8%AF%A2%E5%90%88%E7%BA%A6%E8%B5%84%E4%BA%A7)
 
 ### 信用账户资产
 * POST https://api.bibox.com/v1/transfer
