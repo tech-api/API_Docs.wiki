@@ -2536,7 +2536,7 @@ POST请求方法：orderpending/orderHistoryList
 # 资金划转
 ## 资产查询(需要apikey)
 ### 钱包账户
-* POST https://api.bibox.com/v2/transfer
+* POST https://api.bibox.com/v1/transfer
 
 请求参数
 
@@ -2613,7 +2613,7 @@ POST请求方法：transfer/mainAssets
 ### [合约账户资产]()
 
 ### 信用账户资产
-* POST https://api.bibox.com/v2/transfer
+* POST https://api.bibox.com/v1/transfer
 
 请求参数
 
@@ -2810,7 +2810,7 @@ POST请求方法: transferAssets/base2credit
 ```
 
 ### 信用户划转到钱包账户
-* POST https://api.bibox365.com/v1/credit
+* POST https://api.bibox.com/v1/credit
 
 请求参数
 
