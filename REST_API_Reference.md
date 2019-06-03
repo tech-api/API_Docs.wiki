@@ -7,6 +7,7 @@
   - [历史委托](#%E5%8E%86%E5%8F%B2%E5%A7%94%E6%89%98)
   - [委托单详情](#%E5%A7%94%E6%89%98%E5%8D%95%E8%AF%A6%E6%83%85)
   - [成交明细](#%E6%88%90%E4%BA%A4%E6%98%8E%E7%BB%86)
+  - [撤单](#%E6%92%A4%E5%8D%95)
 
 新增内容
 - [资金划转](#%E8%B5%84%E9%87%91%E5%88%92%E8%BD%AC)
@@ -1201,7 +1202,7 @@ POST https://api.bibox.com/v1/orderpending
 
 | 参数名称        | 是否必须 | 类型   | 描述 | 默认值  | 取值范围 |
 | ----------- | ---- | ---- | ------------ | ---- | ---- |
-| orders_id     | true  | integer |  委托单id   |       |   |
+| orders_id     | true  | string |  委托单id   |       |   |
 
 POST请求方法：orderpending/cancelTrade
 
@@ -1220,7 +1221,7 @@ POST请求方法：orderpending/cancelTrade
     "cmd": "orderpending/cancelTrade",
     "index": 12345,                  //随机数，批量时唯一标识某个cmd
     "body": {
-        "orders_id": 12345               //委托单id
+        "orders_id": "8588285380268971"               //委托单id
     }
 }
 
