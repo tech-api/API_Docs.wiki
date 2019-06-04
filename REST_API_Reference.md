@@ -1188,7 +1188,7 @@ POST请求方法：orderpending/trade
 
 // Response
 {
-    "result": 34,     //返回委托单id
+    "result": "100055558128036",     //返回委托单id
     "index": 12345,   //用户自定义随机数
     "cmd":"orderpending/trade"
 }
@@ -1422,7 +1422,7 @@ POST https://api.bibox.com/v1/orderpending
 
 | 参数名称        | 是否必须 | 类型   | 描述 | 默认值  | 取值范围 |
 | ----------- | ---- | ---- | ------------ | ---- | ---- |
-| id     | true  | integer |  委托单id   |       |      |
+| id     | true  | string |  委托单id   |       |      |
 | account_type     | true  | integer |  账户类型   |       |  0-币币账户        |
 
 
@@ -1432,7 +1432,7 @@ POST请求方法：orderpending/order
 ```
 {
     "result":{
-        "id":159,
+        "id":"100055558128036",
          "createdAt": 1512756997000,
          "account_type":0,                       //账户类型 0-币币账户
          "pair":"LTC_BTC",                       //交易对
@@ -1457,14 +1457,14 @@ POST请求方法：orderpending/order
 {
     "cmd": "orderpending/order",
     "body": {
-        "id": 159
+        "id": "100055558128036"
     }
 }
 
 // Response
 {
     "result":{
-        "id":159,
+        "id":"100055558128036",
          "createdAt": 1512756997000,
          "account_type":0,                       //账户类型 0-币币账户
          "pair":"LTC_BTC",                       //交易对
@@ -1510,7 +1510,7 @@ POST请求方法：orderpending/orderHistoryList
         "page":1,               //当前第几页
         "items":[               //记录明细
             {
-                "id":228,
+                "id":"100055558128033",
                 "createdAt": 1512756997000,
                 "account_type":0,                           //账户类型 0-币币账户
                 "coin_symbol":"LTC",                        //交易币种
@@ -1549,7 +1549,7 @@ POST请求方法：orderpending/orderHistoryList
         "page":1,               //当前第几页
         "items":[               //记录明细
             {
-                "id":228,
+                "id":"100055558128033",
                 "createdAt": 1512756997000,
                 "account_type":0,                           //账户类型 0-币币账户
                 "coin_symbol":"LTC",                        //交易币种
