@@ -278,7 +278,7 @@ POST请求方法：query/orderPending
                         "order_type":2,
                         "contract":3, // 委托合约张数
                         "order_from":1,
-                        "status":1, // 0,1未成交 2部分成交  3完全成交 4部分成交 5完全取消 6,7 系统取消
+                        "status":1, // 0,1未成交 2部分成交  3完全成交 4部分取消 5完全取消 6,7 系统取消
                         "price":"136.0000", // 委托价格
                         "price_deal":"0.0000", // 成交均价
                         "deal_count":0, 
@@ -388,7 +388,7 @@ POST请求方法：order/open
                 "fee_rate_maker":0, 
                 "fee_rate_taker":0, 
                 "order_from":1,
-                "status":0, // 0,1未成交 2部分成交  3完全成交 4部分成交 5完全取消 6,7 系统取消
+                "status":0, // 0,1未成交 2部分成交  3完全成交 4部分取消 5完全取消 6,7 系统取消
                 "price_deal":0, // 成交均价
                 "contract_deal":0, // 已成交合约张数
                 "deal_count":0,
@@ -478,7 +478,7 @@ POST请求方法：order/openBatch
                    "fee_rate_maker":0, 
                    "fee_rate_taker":0, 
                    "order_from":1,
-                   "status":0, // 0,1未成交 2部分成交  3完全成交 4部分成交 5完全取消 6,7 系统取消
+                   "status":0, // 0,1未成交 2部分成交  3完全成交 4部分取消 5完全取消 6,7 系统取消
                    "price_deal":0, // 成交均价
                    "contract_deal":0, // 已成交合约张数
                    "deal_count":0,
@@ -843,7 +843,7 @@ POST请求方法：query/orderPendingByIDs
                     "order_type":2,
                     "contract":3, // 委托合约张数
                     "order_from":1,
-                    "status":1, // 0,1未成交 2部分成交  3完全成交 4部分成交 5完全取消 6,7 系统取消
+                    "status":1, // 0,1未成交 2部分成交  3完全成交 4部分取消 5完全取消 6,7 系统取消
                     "price":"136.0000", // 委托价格
                     "price_deal":"0.0000", // 成交均价
                     "deal_count":0, 
@@ -1018,7 +1018,7 @@ POST请求方法：query/orderPendingByIDs
                     "order_type":2,
                     "contract":3, // 委托合约张数
                     "order_from":1,
-                    "status":1, // 0,1未成交 2部分成交  3完全成交 4部分成交 5完全取消 6,7 系统取消
+                    "status":1, // 0,1未成交 2部分成交  3完全成交 4部分取消 5完全取消 6,7 系统取消
                     "price":"136.0000", // 委托价格
                     "price_deal":"0.0000", // 成交均价
                     "deal_count":0, 
