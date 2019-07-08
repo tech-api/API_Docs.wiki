@@ -1,3 +1,4 @@
+
 > 重要：完整的请求格式请参考[API请求、返回格式说明](https://github.com/Biboxcom/API_Docs/wiki/REST_Request_Response)，以下描述API接口时只列出部分。
 
 
@@ -5,6 +6,7 @@
 - [币币交易](#%E5%B8%81%E5%B8%81%E4%BA%A4%E6%98%93)
   - [当前委托](#%E5%BD%93%E5%89%8D%E5%A7%94%E6%89%98)
   - [历史委托](#%E5%8E%86%E5%8F%B2%E5%A7%94%E6%89%98)
+  - [成交记录](#%E6%88%90%E4%BA%A4%E8%AE%B0%E5%BD%95)
   - [委托单详情](#%E5%A7%94%E6%89%98%E5%8D%95%E8%AF%A6%E6%83%85)
   - [成交明细](#%E6%88%90%E4%BA%A4%E6%98%8E%E7%BB%86)
   - [撤单](#%E6%92%A4%E5%8D%95)
@@ -54,6 +56,7 @@
     - [撤单](#%E6%92%A4%E5%8D%95)
     - [当前委托](#%E5%BD%93%E5%89%8D%E5%A7%94%E6%89%98)
     - [历史委托](#%E5%8E%86%E5%8F%B2%E5%A7%94%E6%89%98)
+    - [成交记录](#%E6%88%90%E4%BA%A4%E8%AE%B0%E5%BD%95)
     - [委托单详情](#%E5%A7%94%E6%89%98%E5%8D%95%E8%AF%A6%E6%83%85)
     - [成交明细](#%E6%88%90%E4%BA%A4%E6%98%8E%E7%BB%86)
 - [信用交易](#%E4%BF%A1%E7%94%A8%E4%BA%A4%E6%98%93)
@@ -1415,6 +1418,82 @@ POST请求方法：orderpending/pendingHistoryList
 ```
 
 
+
+### 成交记录
+POST https://api.bibox.com/v1/orderpending
+
+请求参数
+
+| 参数名称        | 是否必须 | 类型   | 描述 | 默认值  | 取值范围 |
+| ----------- | ---- | ---- | ------------ | ---- | ---- |
+| id     | true  | string |  委托单id   |       |      |
+| account_type     | true  | integer |  账户类型   |       |  0-币币账户        |
+
+
+POST请求方法：orderpending/orderDetail
+
+返回结果说明
+```
+{
+    "result":{
+        "sum":"0.00588746",                 // 成交总额
+        "orderList":[
+            {
+                "id":"2251799813844119243",   // 成交记录ID
+                "createdAt":1561007144000,    // 成交时间
+                "account_type":0,             // 币币账户
+                "coin_symbol":"KAT",          // 交易币种
+                "currency_symbol":"ETH",      // 定价币种
+                "order_side":2,               //交易方向，1-买，2-卖
+                "order_type":2,               //订单类型，1-市价单，2-限价单 
+                "price":"0.00001183",         //成交价格
+                "amount":"497.6722",          //成交数量
+                "money":"0.00588746",         //成交额
+                "fee":"0.00000000",           //手续费
+                "pay_bix":0,                  //bix抵扣 0 未开启 1 开启
+                "fee_symbol":"ETH"            //手续费币种
+            }
+        ]
+    },
+    "cmd":"orderpending/orderDetail"
+}
+```
+示例
+```
+// Request
+{
+    "cmd": "orderpending/orderDetail",
+    "body": {
+        "id": "11221615825364891"
+    }
+}
+
+// Response
+{
+    "result":{
+        "sum":"0.00588746",                 // 成交总额
+        "orderList":[
+            {
+                "id":"2251799813844119243",   // 成交记录ID
+                "createdAt":1561007144000,    // 成交时间
+                "account_type":0,             // 币币账户
+                "coin_symbol":"KAT",          // 交易币种
+                "currency_symbol":"ETH",      // 定价币种
+                "order_side":2,               //交易方向，1-买，2-卖
+                "order_type":2,               //订单类型，1-市价单，2-限价单 
+                "price":"0.00001183",         //成交价格
+                "amount":"497.6722",          //成交数量
+                "money":"0.00588746",         //成交额
+                "fee":"0.00000000",           //手续费
+                "pay_bix":0,                  //bix抵扣 0 未开启 1 开启
+                "fee_symbol":"ETH"            //手续费币种
+            }
+        ]
+    },
+    "cmd":"orderpending/orderDetail"
+}
+```
+
 ### 委托单详情
 POST https://api.bibox.com/v1/orderpending
 
@@ -2730,8 +2809,6 @@ POST请求方法：transfer/creditAssets
     ]
 }
 ```
-### [信用账户资产](https://github.com/Biboxcom/API_Docs/wiki/REST_API_Reference_C#%E6%9F%A5%E8%AF%A2%E5%90%88%E7%BA%A6%E8%B5%84%E4%BA%A7)
-
 
 ## 钱包账户与币币账户互转(需要apikey)
 ### 钱包账户划转到币币账户
