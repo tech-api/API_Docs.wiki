@@ -1212,7 +1212,7 @@ POST请求方法：orderpending/cancelTrade
 返回结果说明
 ```
 {
-    "result":"撤销中",
+    "result":"OK", //注意：该结果只表示服务器接收到撤单请求，撤销结果可查询订单记录
     "index": 12345,   //用户自定义随机数
     "cmd":"orderpending/cancelTrade"
 }
@@ -1230,7 +1230,7 @@ POST请求方法：orderpending/cancelTrade
 
 // Response
 {
-    "result":"撤销中",
+    "result":"OK",
     "index": 12345,   //用户自定义随机数
     "cmd":"orderpending/cancelTrade"
 }
@@ -1451,7 +1451,8 @@ POST请求方法：orderpending/orderDetail
                 "money":"0.00588746",         //成交额
                 "fee":"0.00000000",           //手续费
                 "pay_bix":0,                  //bix抵扣 0 未开启 1 开启
-                "fee_symbol":"ETH"            //手续费币种
+                "fee_symbol":"ETH",           //手续费币种
+                "relay_id":"11221615825364891" //关联订单id
             }
         ]
     },
@@ -1486,7 +1487,8 @@ POST请求方法：orderpending/orderDetail
                 "money":"0.00588746",         //成交额
                 "fee":"0.00000000",           //手续费
                 "pay_bix":0,                  //bix抵扣 0 未开启 1 开启
-                "fee_symbol":"ETH"            //手续费币种
+                "fee_symbol":"ETH",           //手续费币种
+                "relay_id":"11221615825364891", //关联订单id
             }
         ]
     },

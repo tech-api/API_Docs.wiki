@@ -729,7 +729,7 @@ data.sign = sign;
      "data_type":1,
      "data":{
          "history":{                                    //成交历史
-             "id":228,
+             "id":"128345653242332",
              "createdAt": 1512756997000,
              "account_type":0,                           //账户类型 0-普通账户
              "coin_symbol":"LTC",                        //交易币种
@@ -739,6 +739,7 @@ data.sign = sign;
              "price":"0.00886500",                       //成交价格
              "amount":"1.00000000",                      //成交量
              "money":"0.00886500",                       //成交额，单位是定价币种
+             "relay_id":"123345677775423",               //关联订单id
              "fee":0                                     //手续费
          }
      }
