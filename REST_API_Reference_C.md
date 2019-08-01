@@ -14,10 +14,10 @@
   - [合约撤多单](#%E5%90%88%E7%BA%A6%E6%92%A4%E5%A4%9A%E5%8D%95)
   - [合约撤1000单](#%E5%90%88%E7%BA%A6%E6%92%A41000%E5%8D%95)
   - [合约调整杠杆倍数](#%E5%90%88%E7%BA%A6%E8%B0%83%E6%95%B4%E6%9D%A0%E6%9D%86%E5%80%8D%E6%95%B0)
+  - [合约调整保证金](#%E5%90%88%E7%BA%A6%E8%B0%83%E6%95%B4%E4%BF%9D%E8%AF%81%E9%87%91)
   - [主账户资金转入合约账户](#%E4%B8%BB%E8%B4%A6%E6%88%B7%E8%B5%84%E9%87%91%E8%BD%AC%E5%85%A5%E5%90%88%E7%BA%A6%E8%B4%A6%E6%88%B7)
   - [通过订单号查询未成交订单](#%E9%80%9A%E8%BF%87%E8%AE%A2%E5%8D%95%E5%8F%B7%E6%9F%A5%E8%AF%A2%E6%9C%AA%E6%88%90%E4%BA%A4%E8%AE%A2%E5%8D%95)
   - [查询市场成交记录](#%E6%9F%A5%E8%AF%A2%E5%B8%82%E5%9C%BA%E6%88%90%E4%BA%A4%E8%AE%B0%E5%BD%95)
-  - [通过订单号查询未成交订单](#%E9%80%9A%E8%BF%87%E8%AE%A2%E5%8D%95%E5%8F%B7%E6%9F%A5%E8%AF%A2%E6%9C%AA%E6%88%90%E4%BA%A4%E8%AE%A2%E5%8D%95-1)
   - [查询个人成交记录](#%E6%9F%A5%E8%AF%A2%E4%B8%AA%E4%BA%BA%E6%88%90%E4%BA%A4%E8%AE%B0%E5%BD%95)
 
 ## 合约账户信息(需要apikey)
@@ -710,8 +710,9 @@ POST https://api.bibox.com/v1/ctrade
 
 | 参数名称        | 是否必须 | 类型   | 描述 | 默认值  | 取值范围 |
 | ----------- | ---- | ---- | ------------ | ---- | ---- | 
-| pair | false | string | 合约符号 |  | 4BTC_USDT,4ETH_USDT, ... |
+| pair | true | string | 合约符号 |  | 4BTC_USDT,4ETH_USDT, ... |
 | leverage | true | integer | 杠杆倍数 |  | 全仓:0,逐仓:1,2,... |
+| cross | true | integer | 是否全仓 |  | 0逐仓，1全仓 |
 
 POST请求方法：order/changeLeverage
 
@@ -775,6 +776,77 @@ POST请求方法：order/changeLeverage
 }
 ```
 
+### 合约调整保证金
+POST https://api.bibox.com/v1/ctrade
+
+请求参数
+
+| 参数名称        | 是否必须 | 类型   | 描述 | 默认值  | 取值范围 |
+| ----------- | ---- | ---- | ------------ | ---- | ---- | 
+| pair | true | string | 合约符号 |  | 4BTC_USDT,4ETH_USDT, ... |
+| margin | true | integer | 增减保证金 |  | 增加margin>=0.5;减少margin<=-0.5|
+
+POST请求方法：order/changeMargin
+
+返回结果说明
+```
+{
+    "result":[
+        {
+            "result":{
+                "coin_symbol":"USDT",
+                "pair":"4ETH_USDT",
+                "contract":5,             // 持仓量
+                "margin":"1.1316",        // 持仓保证金
+                "profit":"-1.2912",       // 累计已实现盈亏
+                "price":"135.8000",       // 开仓均价
+                "order_side":1,           // 仓位方向：1开多，2开空
+                "price_force":"113.8457", // 强平价格
+                "leverage":6,             // 杠杆倍数: 0全仓，否则逐仓
+                "icontract_up":0,         // 开多挂单张数
+                "icontract_down":0        // 开空挂单张数
+            },
+            "cmd":"order/changeMargin"
+        }
+    ]
+}
+```
+示例
+```
+// Request
+{
+    "cmd":"order/changeMargin",
+    "body":{
+        "pair": "4ETH_USDT",
+        "margin": 4
+    },
+    "index":13
+}
+
+// Response
+{
+    "result":[
+        {
+            "result":{
+                "coin_symbol":"USDT",
+                "pair":"4ETH_USDT",
+                "contract":5,             // 持仓量
+                "margin":"1.1316",        // 持仓保证金
+                "profit":"-1.2912",       // 累计已实现盈亏
+                "price":"135.8000",       // 开仓均价
+                "order_side":1,           // 仓位方向：1开多，2开空
+                "price_force":"113.8457", // 强平价格
+                "leverage":6,             // 杠杆倍数: 0全仓，否则逐仓
+                "icontract_up":0,         // 开多挂单张数
+                "icontract_down":0        // 开空挂单张数
+            },
+            "cmd":"order/changeMargin",
+            "index":13
+        }
+    ]
+}
+```
+
 ### 主账户资金转入合约账户
 POST https://api.bibox.com/v1/ctrade
 
@@ -817,107 +889,6 @@ POST请求方法：transfer/in
     ]
 }
 ```
-
-### 通过订单号查询未成交订单
-POST https://api.bibox.com/v1/cquery
-
-请求参数
-
-| 参数名称        | 是否必须 | 类型   | 描述 | 默认值  | 取值范围 |
-| ----------- | ---- | ---- | ------------ | ---- | ---- | 
-| ids | true | integer array | 订单号 |  |  |
-
-POST请求方法：query/orderPendingByIDs
-
-返回结果说明
-```
-{
-    "result":[
-        {
-            "result":[
-                {
-                    "id":491168, // 订单号
-                    "coin_symbol":"USDT",
-                    "pair":"4ETH_USDT", // 合约符号
-                    "order_side":1, // 挂单方向：1开多，2开空
-                    "order_type":2,
-                    "contract":3, // 委托合约张数
-                    "order_from":1,
-                    "status":1, // 0,1未成交 2部分成交  3完全成交 4部分取消 5完全取消 6,7 系统取消
-                    "price":"136.0000", // 委托价格
-                    "price_deal":"0.0000", // 成交均价
-                    "deal_count":0, 
-                    "contract_deal":0, // 已成交合约张数
-                    "createdAt":"2019-02-20T02:01:46.000Z",
-                    "updatedAt":"2019-02-20T02:01:46.000Z"
-                },
-                ...
-            ],
-            "cmd":"query/orderPendingByIDs",
-            "index":13
-        }
-    ]
-}
-```
-示例
-```
-// Request
-{
-    "cmd":"query/orderPendingByIDs",
-    "body":{
-        "ids":[
-            491168,
-            2
-        ]
-    },
-    "index":13
-}
-
-// Response
-{
-    "result":[
-        {
-            "result":[
-                {
-                    "id":491168, 
-                    "coin_symbol":"USDT",
-                    "pair":"4ETH_USDT", 
-                    "order_side":1, 
-                    "order_type":2,
-                    "contract":3, 
-                    "order_from":1,
-                    "status":1, 
-                    "price":"136.0000", 
-                    "price_deal":"0.0000", 
-                    "deal_count":0, 
-                    "contract_deal":0, 
-                    "createdAt":"2019-02-20T02:01:46.000Z",
-                    "updatedAt":"2019-02-20T02:01:46.000Z"
-                },
-                {
-                    "id":2,
-                    "coin_symbol":"USDT",
-                    "pair":"4BTC_USDT",
-                    "order_side":1,
-                    "order_type":2,
-                    "contract":1,
-                    "order_from":1,
-                    "status":3,
-                    "price":"3622.0000",
-                    "price_deal":"3622.0000",
-                    "deal_count":1,
-                    "contract_deal":1,
-                    "createdAt":"2019-02-15T13:10:27.000Z",
-                    "updatedAt":"2019-02-15T13:10:45.000Z"
-                }
-            ],
-            "cmd":"query/orderPendingByIDs",
-            "index":13
-        }
-    ]
-}
-```
-
 ### 查询市场成交记录
 POST https://api.bibox.com/v1/cquery
 
