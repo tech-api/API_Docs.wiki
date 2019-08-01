@@ -747,7 +747,8 @@ POST请求方法：order/changeLeverage
     "cmd":"order/changeLeverage",
     "body":{
         "pair":"4BTC_USDT",
-        "leverage":40
+        "leverage":40,
+        "cross": 0
     },
     "index":13
 }
