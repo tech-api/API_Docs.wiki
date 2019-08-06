@@ -813,8 +813,8 @@ POST https://api.bibox.com/v1/transfer
 | ----------- | ---- | ---- | ------------ | ---- | ---- |
 | coin_symbol     | true  | string |  提现币种   |       |  BIX, BTC, ...        |
 | amount     | true  | double |  提现数量   |       |  需大于各币种最小提现数量        |
-| totp_code     | true  | integer |  google验证码   |       |        |
-| trade_pwd     | true  | string |  资金密码   |       |        |
+| totp_code     | false  | integer |  google验证码   |       | 新地址需要,旧地址不需要      |
+| trade_pwd     | false  | string |  资金密码   |       |  新地址需要,旧地址不需要      |
 | addr     | true  | string |  提现地址   |       |  币种合法地址       |
 | addr_remark     | true  | string |  提现地址备注名称   |       |        |
 | memo     | false  | string |  提现标签   |       |  一些币种提现必须指定标签，与地址组合标识唯一性，比如EOS    |
