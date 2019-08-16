@@ -19,6 +19,10 @@
   - [通过订单号查询未成交订单](#%E9%80%9A%E8%BF%87%E8%AE%A2%E5%8D%95%E5%8F%B7%E6%9F%A5%E8%AF%A2%E6%9C%AA%E6%88%90%E4%BA%A4%E8%AE%A2%E5%8D%95)
   - [查询市场成交记录](#%E6%9F%A5%E8%AF%A2%E5%B8%82%E5%9C%BA%E6%88%90%E4%BA%A4%E8%AE%B0%E5%BD%95)
   - [查询个人成交记录](#%E6%9F%A5%E8%AF%A2%E4%B8%AA%E4%BA%BA%E6%88%90%E4%BA%A4%E8%AE%B0%E5%BD%95)
+  - [查询合约面值(不需要apikey)](#%E6%9F%A5%E8%AF%A2%E5%90%88%E7%BA%A6%E9%9D%A2%E5%80%BC(%E4%B8%8D%E9%9C%80%E8%A6%81apikey))
+)
+  - [查询合约杠杆信息(不需要apikey)](#%E6%9F%A5%E8%AF%A2%E5%90%88%E7%BA%A6%E6%9D%A0%E6%9D%86%E4%BF%A1%E6%81%AF(%E4%B8%8D%E9%9C%80%E8%A6%81apikey))
+  - [查询合约单笔下单限制(不需要apikey)](#%E6%9F%A5%E8%AF%A2%E5%90%88%E7%BA%A6%E5%8D%95%E7%AC%94%E4%B8%8B%E5%8D%95%E9%99%90%E5%88%B6(%E4%B8%8D%E9%9C%80%E8%A6%81apikey))
 
 ## 合约账户信息(需要apikey)
 ### 查询合约资产
@@ -891,9 +895,8 @@ POST请求方法：transfer/in
 }
 ```
 ### 查询市场成交记录
-POST https://api.bibox.com/v1/cquery
 
-GET https://api.bibox.com/v1/cquery?cmd=deals&&pair=?&&size=?
+GET https://api.bibox.com/v1/cquery?cmd=deals&&pair=4ETH_USDT&&size=10
 
 请求参数
 
@@ -902,66 +905,40 @@ GET https://api.bibox.com/v1/cquery?cmd=deals&&pair=?&&size=?
 | pair | true | String | 合约符号 |  | 4BTC_USDT,4ETH_USDT,... |
 | size | true | integer | 返回数量 |  | 1,2,... |
 
-POST请求方法：deals/get
-
 返回结果说明
 ```
 {
-    "result":[
-        {
-            "result":[
-                {
-                    "pair":"4BTC_USDT", // 合约符号
-                    "order_side":1, // 1开多，2开空
-                    "contract":52, // 合约张数
-                    "price":"3601.1600", // 成交价格
-                    "createdAt":1550977541000 // 成交时间ms
-                },
-                ...
-            ],
-            "cmd":"deals/get",
-            "index":13
-        }
-    ]
+    "result":{
+        "result":[
+            {
+                "pair":"4ETH_USDT",
+                "order_side":1,
+                "contract":75,
+                "price":"182.7500",
+                "createdAt":1565861520000
+            },
+            ...
+        ],
+        "cmd":"deals"
+    }
 }
 ```
-示例
+示例  https://api.bibox.com/v1/cquery?cmd=deals&&pair=4ETH_USDT&&size=10
 ```
-// Request
 {
-    "cmd":"deals/get",
-    "body":{
-        "pair":"4BTC_USDT",
-        "size":10
-    },
-    "index":13
-}
-
-// Response
-{
-    "result":[
-        {
-            "result":[
-                {
-                    "pair":"4BTC_USDT",
-                    "order_side":1,
-                    "contract":52,
-                    "price":"3601.1600",
-                    "createdAt":1550977541000
-                },
-                {
-                    "pair":"4BTC_USDT",
-                    "order_side":1,
-                    "contract":26,
-                    "price":"3601.1600",
-                    "createdAt":1550977541000
-                },
-                ...
-            ],
-            "cmd":"deals/get",
-            "index":13
-        }
-    ]
+    "result":{
+        "result":[
+            {
+                "pair":"4ETH_USDT",      // 合约符号
+                "order_side":1,          // 1看涨 2 看空
+                "contract":75,           // 张数
+                "price":"182.7500",      // 价格
+                "createdAt":1565861520000 // 时间
+            },
+            ...
+        ],
+        "cmd":"deals"
+    }
 }
 ```
 
@@ -1156,5 +1133,135 @@ POST请求方法：query/orderList
             "cmd":"query/orderList"
         }
     ]
+}
+```
+### 查询合约面值(不需要apikey)
+
+GET https://api.bibox.com/v1/cquery?cmd=contractValue
+
+请求参数： 无
+
+返回结果说明
+```
+{
+    "result":{
+        "result":[
+            {
+                "pair":"4BTC_USDT",  
+                "value":"0.0100000000", 
+                "coin_symbol":"BTC"
+            },
+           
+        ],
+        "cmd":"contractValue"
+    }
+}
+```
+示例 https://api.bibox.com/v1/cquery?cmd=contractValue
+```
+// Response
+{
+    "result":[
+        {
+            "result":[
+                {
+                    "pair":"4BTC_USDT",       //合约符号
+                    "value":"0.0100000000",   //合约面值
+                    "coin_symbol":"BTC"   
+                },
+                ...
+            ],
+            "cmd":"query/contractValue",
+           "index":13
+        }
+    ]
+}
+```
+
+### 查询合约杠杆信息(不需要apikey)
+
+GET https://api.bibox.com/v1/cquery?cmd=contractConfig
+
+请求参数： 无
+
+返回结果说明
+```
+{
+    "result":{
+        "result":{
+            "cross_leverage":25,
+            "leverage_max":50,
+            "margin_rate_force":"0.01",
+            "night_fee_rate":"0.0006",
+            "hold_limit":{
+                "BTC":5000,
+                "ETH":150000,
+                "EOS":50000,
+                "LTC":35000,
+                "BCH":100000
+            }
+        },
+        "cmd":"contractConfig"
+    }
+}
+```
+示例 https://api.bibox.com/v1/cquery?cmd=contractConfig
+```
+// Response
+{
+    "result":{
+        "result":{
+            "cross_leverage":25,   // 全仓默认杠杆数
+            "leverage_max":50,    // 最大杠杆数
+            "margin_rate_force":"0.01", // 爆仓率
+            "night_fee_rate":"0.0006",  // 隔夜费
+            "hold_limit":{           // 最大持仓数量
+                "BTC":5000,
+                "ETH":150000,
+                "EOS":50000,
+                "LTC":35000,
+                "BCH":100000
+            }
+        },
+        "cmd":"contractConfig"
+    }
+}
+```
+
+### 查询合约单笔下单限制(不需要apikey)
+
+GET https://api.bibox.com/v1/cquery?cmd=openLimit
+
+请求参数： 无
+
+返回结果说明
+```
+{
+    "result":{
+        "result":{
+            "BTC":5000,
+            "ETH":75000,
+            "EOS":75000,
+            "LTC":15000,
+            "BCH":15000
+        },
+        "cmd":"openLimit"
+    }
+}
+```
+示例 https://api.bibox.com/v1/cquery?cmd=openLimit
+```
+// Response
+{
+    "result":{
+        "result":{
+            "BTC":5000,
+            "ETH":75000,
+            "EOS":75000,
+            "LTC":15000,
+            "BCH":15000
+        },
+        "cmd":"openLimit"
+    }
 }
 ```
