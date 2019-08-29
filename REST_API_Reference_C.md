@@ -366,6 +366,7 @@ POST https://api.bibox.com/v1/ctrade
 | ----------- | ---- | ---- | ------------ | ---- | ---- | 
 | order_type | true | integer | 订单类型 |  | 1:市价,2:限价 |
 | leverage | true | integer | 杠杆倍数 |  | 全仓:0,逐仓:1,2,... |
+| cross_leverage | false | integer | 全仓杠杆 | 25 |leverage=0时且全仓:1,2,...50 |
 | order_side | true | integer | 挂单方向 |  | 1:开多,2:开空 |
 | price | true | string | 委托价格 |  | 大于0的数 |
 | contract | true | string | 合约张数 |  | 1,2, ... |
@@ -415,6 +416,7 @@ POST请求方法：order/open
         "contract":"1",
         "order_from":1,
         "leverage":50,
+        "cross_leverage":25,
         "order_side":1
     }
 }
@@ -456,6 +458,7 @@ POST https://api.bibox.com/v1/ctrade
 | 参数名称        | 是否必须 | 类型   | 描述 | 默认值  | 取值范围 |
 | ----------- | ---- | ---- | ------------ | ---- | ---- | 
 | leverage | true | integer | 杠杆倍数 |  | 全仓:0,逐仓:1,2,... |
+| cross_leverage | false | integer | 全仓杠杆 | 25 |leverage=0时全仓1,2,...50 |
 | order_side | true | integer | 挂单方向 |  | 1:开多,2:开空 |
 | price | true | string | 委托价格 |  | 大于0的数 |
 | contract | true | string | 合约张数 |  | 1,2, ... |
@@ -503,6 +506,7 @@ POST请求方法：order/openBatch
     "body":{
         "pair":"4ETH_USDT",
         "leverage":50,
+        "cross_leverage": 25,
         "arr":[
             {
                 "order_side":1,
