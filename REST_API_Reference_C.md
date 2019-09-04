@@ -19,6 +19,7 @@
   - [查询市场成交记录](#%E6%9F%A5%E8%AF%A2%E5%B8%82%E5%9C%BA%E6%88%90%E4%BA%A4%E8%AE%B0%E5%BD%95)
   - [通过订单号查询未成交订单](#%E9%80%9A%E8%BF%87%E8%AE%A2%E5%8D%95%E5%8F%B7%E6%9F%A5%E8%AF%A2%E6%9C%AA%E6%88%90%E4%BA%A4%E8%AE%A2%E5%8D%95)
   - [查询个人成交记录](#%E6%9F%A5%E8%AF%A2%E4%B8%AA%E4%BA%BA%E6%88%90%E4%BA%A4%E8%AE%B0%E5%BD%95)
+  - [查询订单详情](#%E6%9F%A5%E8%AF%A2%E8%AE%A2%E5%8D%95%E8%AF%A6%E6%83%85)
   - [查询合约面值(不需要apikey)](#%E6%9F%A5%E8%AF%A2%E5%90%88%E7%BA%A6%E9%9D%A2%E5%80%BC%E4%B8%8D%E9%9C%80%E8%A6%81apikey)
   - [查询合约杠杆信息(不需要apikey)](#%E6%9F%A5%E8%AF%A2%E5%90%88%E7%BA%A6%E6%9D%A0%E6%9D%86%E4%BF%A1%E6%81%AF%E4%B8%8D%E9%9C%80%E8%A6%81apikey)
   - [查询合约单笔下单限制(不需要apikey)](#%E6%9F%A5%E8%AF%A2%E5%90%88%E7%BA%A6%E5%8D%95%E7%AC%94%E4%B8%8B%E5%8D%95%E9%99%90%E5%88%B6%E4%B8%8D%E9%9C%80%E8%A6%81apikey)
@@ -474,16 +475,16 @@ POST请求方法：order/openBatch
             "result":[
                 {
                    "id":"569607", // 订单号
-                   "user_id":1010101010, 
-                   "coin_symbol":"USDT",
+                   "user_id":1010101010,  
+                   "coin_symbol":"USDT", 
                    "pair":"4BTC_USDT", // 合约符号 
                    "order_side":1, // 挂单方向 1:开多,2:开空
                    "order_type":2, // 订单类型 1:市价,2:限价
                    "price":3929.97, // 委托价格
                    "contract":1, // 委托合约张数
-                   "fee_rate_maker":0, 
+                   "fee_rate_maker":0,  
                    "fee_rate_taker":0, 
-                   "order_from":1,
+                   "order_from":1, 
                    "status":0, // 0,1未成交 2部分成交  3完全成交 4部分取消 5完全取消 6,7 系统取消
                    "price_deal":0, // 成交均价
                    "contract_deal":0, // 已成交合约张数
@@ -1138,6 +1139,98 @@ POST请求方法：query/orderList
     ]
 }
 ```
+
+### 查询订单详情
+POST https://api.bibox.com/v1/cquery
+
+请求参数
+
+| 参数名称        | 是否必须 | 类型   | 描述 | 默认值  | 取值范围 |
+| ----------- | ---- | ---- | ------------ | ---- | ---- | 
+| id | true | String | 订单号 |  |  |
+
+
+POST请求方法：query/orderDetailByID
+
+返回结果说明
+```
+{
+    "result":[
+        {
+            "result":{
+                "items":[
+                    {
+                         "id":42,                  // 成交记录ID
+                        "coin_symbol":"USDT",      //计价单位
+                        "pair":"4BTC_USDT",        // 合约符号
+                        "order_side":1,            // 1 买，看涨； 2 卖，看空；
+                        "contract":1,              // 合约张数
+                        "order_from":1,            // 1网页，2安卓，3ios， 6 apikey，
+                        "createdAt":"2019-08-13T08:22:25.000Z", // 创建时间
+                        "updatedAt":"2019-08-13T08:22:26.000Z", 
+                        "price":"7029.9700",       // 价格
+                        "price_deal":"0.0000",     // 成交价
+                        "fee":"0.0000",            // 手续费
+                        "force_sub":0,             // 0:不减仓; 1:待减仓; 2: 已减仓
+                        "is_cancel":1,             // 0 正常单； 1: 已撤销
+                        "is_maker":1,              // 0: taker; 1: maker; 
+                        "is_persist":1,            // 0:未持久化; 1:已持久化；
+                        "order_type":2             // 1 市价单； 2 限价单
+                    }
+                ],
+                "count":9,
+                "page":1
+            },
+            "cmd":"query/orderDetailByID"
+        }
+    ]
+}
+
+```
+示例
+```
+// Request
+{
+    "cmd":"query/orderDetailByID",
+    "body":{
+        "id":"58", // 订单号
+    }
+}
+
+// Response
+{
+    "result":[
+        {
+            "result":{
+                "items":[
+                    {
+                         "id":42,                  // 成交记录ID
+                        "coin_symbol":"USDT",      //计价单位
+                        "pair":"4BTC_USDT",        // 合约符号
+                        "order_side":1,            // 1 买，看涨； 2 卖，看空；
+                        "contract":1,              // 合约张数
+                        "order_from":1,            // 1网页，2安卓，3ios， 6 apikey，
+                        "createdAt":"2019-08-13T08:22:25.000Z", // 创建时间
+                        "updatedAt":"2019-08-13T08:22:26.000Z", 
+                        "price":"7029.9700",       // 价格
+                        "price_deal":"0.0000",     // 成交价
+                        "fee":"0.0000",            // 手续费
+                        "force_sub":0,             // 0:不减仓; 1:待减仓; 2: 已减仓
+                        "is_cancel":1,             // 0 正常单； 1: 已撤销
+                        "is_maker":1,              // 0: taker; 1: maker; 
+                        "is_persist":1,            // 0:未持久化; 1:已持久化；
+                        "order_type":2             // 1 市价单； 2 限价单
+                    }
+                ],
+                "count":9,
+                "page":1
+            },
+            "cmd":"query/orderDetailByID"
+        }
+    ]
+}
+```
+
 ### 查询合约面值(不需要apikey)
 
 GET https://api.bibox.com/v1/cquery?cmd=contractValue
