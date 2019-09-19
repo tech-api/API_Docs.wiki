@@ -1171,10 +1171,8 @@ POST请求方法：query/orderDetailByID
                         "price":"7029.9700",       // 价格
                         "price_deal":"0.0000",     // 成交价
                         "fee":"0.0000",            // 手续费
-                        "force_sub":0,             // 0:不减仓; 1:待减仓; 2: 已减仓
                         "is_cancel":1,             // 0 正常单； 1: 已撤销
                         "is_maker":1,              // 0: taker; 1: maker; 
-                        "is_persist":1,            // 0:未持久化; 1:已持久化；
                         "order_type":2             // 1 市价单； 2 限价单
                     }
                 ],
@@ -1215,10 +1213,8 @@ POST请求方法：query/orderDetailByID
                         "price":"7029.9700",       // 价格
                         "price_deal":"0.0000",     // 成交价
                         "fee":"0.0000",            // 手续费
-                        "force_sub":0,             // 0:不减仓; 1:待减仓; 2: 已减仓
                         "is_cancel":1,             // 0 正常单； 1: 已撤销
                         "is_maker":1,              // 0: taker; 1: maker; 
-                        "is_persist":1,            // 0:未持久化; 1:已持久化；
                         "order_type":2             // 1 市价单； 2 限价单
                     }
                 ],
