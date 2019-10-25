@@ -1149,6 +1149,7 @@ POST请求方法：transfer/withdrawInfo
 ## 交易(需要apikey)
 ### 下单
 POST https://api.bibox.com/v1/orderpending
+
 POST https://api.bibox.com/v2/orderpending (recommended)
 
 
@@ -1201,6 +1202,7 @@ POST请求方法：orderpending/trade
 
 ### 撤单
 POST https://api.bibox.com/v1/orderpending
+
 POST https://api.bibox.com/v2/orderpending (recommended)
 
 请求参数
