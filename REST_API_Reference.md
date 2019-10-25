@@ -1150,7 +1150,7 @@ POST请求方法：transfer/withdrawInfo
 ### 下单
 POST https://api.bibox.com/v1/orderpending
 
-POST https://api.bibox.com/v2/orderpending (recommended)
+POST https://api.bibox.com/v2/orderpending `(recommended)`
 
 
 请求参数
@@ -1203,7 +1203,7 @@ POST请求方法：orderpending/trade
 ### 撤单
 POST https://api.bibox.com/v1/orderpending
 
-POST https://api.bibox.com/v2/orderpending (recommended)
+POST https://api.bibox.com/v2/orderpending `(recommended)`
 
 请求参数
 
