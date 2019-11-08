@@ -373,6 +373,7 @@ POST https://api.bibox.com/v1/ctrade
 | contract | true | string | 合约张数 |  | 1,2, ... |
 | pair | true | string | 合约符号 |  | 4BTC_USDT,4ETH_USDT, ... |
 | order_from | true | integer | 6 |  | 6 |
+| client_oid | false | Long | 自定义标识 |  | > 0 |
 
 POST请求方法：order/open
 
@@ -381,26 +382,9 @@ POST请求方法：order/open
 {
     "result":[
         {
-            "result":{
-                "id":"569607", // 订单号
-                "user_id":1010101010, 
-                "coin_symbol":"USDT",
-                "pair":"4BTC_USDT", // 合约符号 
-                "order_side":1, // 挂单方向 1:开多,2:开空
-                "order_type":2, // 订单类型 1:市价,2:限价
-                "price":3929.97, // 委托价格
-                "contract":1, // 委托合约张数
-                "fee_rate_maker":0, 
-                "fee_rate_taker":0, 
-                "order_from":1,
-                "status":0, // 0,1未成交 2部分成交  3完全成交 4部分取消 5完全取消 6,7 系统取消
-                "price_deal":0, // 成交均价
-                "contract_deal":0, // 已成交合约张数
-                "deal_count":0,
-                "createdAt":"2019-02-20T08:53:18.439Z", // 挂单时间
-                "updatedAt":"2019-02-20T08:53:18.439Z"
-            },
-            "cmd":"order/open"
+            result: '17592186044786', // 订单号
+            client_oid: '123456789', // 自定义标识
+            cmd: 'order/open',
         }
     ]
 }
@@ -418,7 +402,8 @@ POST请求方法：order/open
         "order_from":1,
         "leverage":50,
         "cross_leverage":25,
-        "order_side":1
+        "order_side":1,
+        "client_oid": '123456789',
     }
 }
 
@@ -426,26 +411,9 @@ POST请求方法：order/open
 {
     "result":[
         {
-            "result":{
-                "id":"569607",
-                "user_id":1010101010,
-                "coin_symbol":"USDT",
-                "pair":"4BTC_USDT",
-                "order_side":1,
-                "order_type":2,
-                "price":3929.97,
-                "contract":1,
-                "fee_rate_maker":0,
-                "fee_rate_taker":0,
-                "order_from":1,
-                "status":0,
-                "price_deal":0,
-                "contract_deal":0,
-                "deal_count":0,
-                "createdAt":"2019-02-20T08:53:18.439Z",
-                "updatedAt":"2019-02-20T08:53:18.439Z"
-            },
-            "cmd":"order/open"
+            result: '17592186044786', // 订单号
+            client_oid: '123456789', // 自定义标识
+            cmd: 'order/open',
         }
     ]
 }
@@ -464,6 +432,7 @@ POST https://api.bibox.com/v1/ctrade
 | price | true | string | 委托价格 |  | 大于0的数 |
 | contract | true | string | 合约张数 |  | 1,2, ... |
 | pair | true | string | 合约符号 |  | 4BTC_USDT,4ETH_USDT, ... |
+| client_oid | false | Long | 自定义标识 |  | > 0 |
 
 POST请求方法：order/openBatch
 
@@ -472,28 +441,15 @@ POST请求方法：order/openBatch
 {
     "result":[
         {
-            "result":[
+            "result":[ 
                 {
-                   "id":"569607", // 订单号
-                   "user_id":1010101010,  
-                   "coin_symbol":"USDT", 
-                   "pair":"4BTC_USDT", // 合约符号 
-                   "order_side":1, // 挂单方向 1:开多,2:开空
-                   "order_type":2, // 订单类型 1:市价,2:限价
-                   "price":3929.97, // 委托价格
-                   "contract":1, // 委托合约张数
-                   "fee_rate_maker":0,  
-                   "fee_rate_taker":0, 
-                   "order_from":1, 
-                   "status":0, // 0,1未成交 2部分成交  3完全成交 4部分取消 5完全取消 6,7 系统取消
-                   "price_deal":0, // 成交均价
-                   "contract_deal":0, // 已成交合约张数
-                   "deal_count":0,
-                   "createdAt":"2019-02-20T08:53:18.439Z", // 挂单时间
-                   "updatedAt":"2019-02-20T08:53:18.439Z"
-                },
+                    code: 0, // 0代表成功；非0代表失败，code是错误码
+                    id: '17592186044787', // 挂单id号
+                    msg: '',
+                    client_oid: '123456787' 
+                 },
                 ...
-            ],
+             ],
             "cmd":"order/openBatch"
         }
     ]
@@ -512,12 +468,14 @@ POST请求方法：order/openBatch
             {
                 "order_side":1,
                 "price":140,
-                "contract":1
+                "contract":1,
+                client_oid: '123456787' 
             },
             {
                 "order_side":1,
                 "price":140.5,
-                "contract":1
+                "contract":1,
+                client_oid: '123456788' 
             }
         ]
     }
@@ -528,44 +486,18 @@ POST请求方法：order/openBatch
     "result":[
         {
             "result":[
-                {
-                    "id":"574953",
-                    "user_id":1010101010,
-                    "coin_symbol":"USDT",
-                    "pair":"4ETH_USDT",
-                    "order_side":1,
-                    "order_type":2,
-                    "price":140,
-                    "contract":1,
-                    "fee_rate_maker":0,
-                    "fee_rate_taker":0,
-                    "order_from":6,
-                    "status":0,
-                    "price_deal":0,
-                    "contract_deal":0,
-                    "deal_count":0,
-                    "createdAt":"2019-02-20T09:21:00.933Z",
-                    "updatedAt":"2019-02-20T09:21:00.933Z"
-                },
-                {
-                    "id":"574954",
-                    "user_id":1010101010,
-                    "coin_symbol":"USDT",
-                    "pair":"4ETH_USDT",
-                    "order_side":1,
-                    "order_type":2,
-                    "price":140.5,
-                    "contract":1,
-                    "fee_rate_maker":0,
-                    "fee_rate_taker":0,
-                    "order_from":6,
-                    "status":0,
-                    "price_deal":0,
-                    "contract_deal":0,
-                    "deal_count":0,
-                    "createdAt":"2019-02-20T09:21:00.933Z",
-                    "updatedAt":"2019-02-20T09:21:00.933Z"
-                }
+                { 
+                    code: 0,
+                    id: '17592186044789',
+                    msg: '',
+                    client_oid: '123456787'
+                 },
+                 { 
+                    code: 0,
+                    id: '17592186044790',
+                    msg: '',
+                    client_oid: '123456788'
+                 }
             ],
             "cmd":"order/openBatch"
         }
@@ -729,19 +661,7 @@ POST请求方法：order/changeLeverage
 {
     "result":[
         {
-            "result":{
-                "coin_symbol":"USDT",
-                "pair":"4BTC_USDT", // 合约符号
-                "contract":1,
-                "margin":"0.9757",
-                "profit":"-2.7687",
-                "price":"3903.0450",
-                "order_side":2,
-                "price_force":"3981.1059",
-                "leverage":40, // 杠杆倍数
-                "icontract_up":0,
-                "icontract_down":0
-            },
+            "result":"success",
             "cmd":"order/changeLeverage",
             "index":13
         }
@@ -765,19 +685,7 @@ POST请求方法：order/changeLeverage
 {
     "result":[
         {
-            "result":{
-                "coin_symbol":"USDT",
-                "pair":"4BTC_USDT",
-                "contract":1,
-                "margin":"0.9757",
-                "profit":"-2.7687",
-                "price":"3903.0450",
-                "order_side":2,
-                "price_force":"3981.1059",
-                "leverage":40,
-                "icontract_up":0,
-                "icontract_down":0
-            },
+            "result":"success",
             "cmd":"order/changeLeverage",
             "index":13
         }
@@ -802,19 +710,7 @@ POST请求方法：order/changeMargin
 {
     "result":[
         {
-            "result":{
-                "coin_symbol":"USDT",
-                "pair":"4ETH_USDT",
-                "contract":5,             // 持仓量
-                "margin":"1.1316",        // 持仓保证金
-                "profit":"-1.2912",       // 累计已实现盈亏
-                "price":"135.8000",       // 开仓均价
-                "order_side":1,           // 仓位方向：1开多，2开空
-                "price_force":"113.8457", // 强平价格
-                "leverage":6,             // 杠杆倍数: 0全仓，否则逐仓
-                "icontract_up":0,         // 开多挂单张数
-                "icontract_down":0        // 开空挂单张数
-            },
+            "result":"success",
             "cmd":"order/changeMargin"
         }
     ]
@@ -836,19 +732,7 @@ POST请求方法：order/changeMargin
 {
     "result":[
         {
-            "result":{
-                "coin_symbol":"USDT",
-                "pair":"4ETH_USDT",
-                "contract":5,             // 持仓量
-                "margin":"1.1316",        // 持仓保证金
-                "profit":"-1.2912",       // 累计已实现盈亏
-                "price":"135.8000",       // 开仓均价
-                "order_side":1,           // 仓位方向：1开多，2开空
-                "price_force":"113.8457", // 强平价格
-                "leverage":6,             // 杠杆倍数: 0全仓，否则逐仓
-                "icontract_up":0,         // 开多挂单张数
-                "icontract_down":0        // 开空挂单张数
-            },
+            "result":"success",
             "cmd":"order/changeMargin",
             "index":13
         }

@@ -1,3 +1,4 @@
+
 **目录**
 
 - [WebSocket API Reference](#websocket-api-reference)
@@ -239,6 +240,33 @@ data说明
 ]
 ```
 
+仓位变化记录 contract_deal_log
+```
+{
+    "channel":"bibox_sub_spot_ALL_ALL_login",
+    "binary":"0",
+    "data_type":1,
+    "data":{
+        "contract_deal_log":{
+            "id":"1125899906842966183", 
+            "user_id":10040000,
+            "type":"1", // 1开仓，2平仓，3爆仓，4减仓
+            "pair":"4ETH_USDT",
+            "coin_symbol":"USDT",
+            "price_open":"182.2091272149", // 开仓均价
+            "price":"181.1900", // 挂单价格
+            "price_deal":"181.1900", // 成交价格
+            "contract":"1", // 成交张数，可能为负
+            "profit":"0", // 收益
+            "fee":"0.0011", // 手续费
+            "order_side":1, // 方向
+            "createdAt":1572855008209,
+            "updatedAt":1572855008209
+        }
+    }
+}
+```
+
 ## 订阅指数 bibox_sub_spot_ALL_ALL_indexMarket
 
 成功建立和 WebSocket API 的连接之后，向 Server 发送如下格式的数据来订阅数据
@@ -320,7 +348,7 @@ data 说明
      "pair_type":0,
      "area_id":15,
      "coin_symbol":"ETH", // 币种符号
-     "currency_symbol":"USDT", // 计价货币
+     "currency_symbol":"USDT", // 计价货币，USDTFUND代表溢价指数
      "last":"147.1867", // 最新价格
      "high":"148.3986",
      "low":"140.4113",
